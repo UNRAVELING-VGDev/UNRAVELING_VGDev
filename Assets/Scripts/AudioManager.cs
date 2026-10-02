@@ -100,11 +100,6 @@ public class AudioManager : MonoBehaviour
         return eventInstance;
     }
 
-    public void setGlobalParameter(string parameter, int value)
-    {
-        RuntimeManager.StudioSystem.setParameterByName(parameter, value);
-    }
-
     public void setGlobalParameter(string parameter, float value)
     {
         RuntimeManager.StudioSystem.setParameterByName(parameter, value);
