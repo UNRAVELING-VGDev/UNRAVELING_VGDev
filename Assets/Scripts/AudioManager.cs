@@ -6,9 +6,8 @@ using FMOD.Studio;
 public class AudioManager : MonoBehaviour
 {
     public static AudioManager instance { get; private set; }
-    
+        
     [Header("General")]
-
     [SerializeField] private EventReference clayDodgeSFX;
     [SerializeField] private EventReference clayHurtSFX;
 
