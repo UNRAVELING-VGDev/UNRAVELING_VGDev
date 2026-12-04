@@ -214,6 +214,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 1109976391}
+        m_TargetAssemblyTypeName: MenuButtons, Assembly-CSharp
+        m_MethodName: PlayClickSound
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &145259740
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -421,6 +433,18 @@ MonoBehaviour:
         m_Arguments:
           m_ObjectArgument: {fileID: 1047722895}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1109976391}
+        m_TargetAssemblyTypeName: MenuButtons, Assembly-CSharp
+        m_MethodName: PlayClickSound
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
@@ -1451,6 +1475,83 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 637512926}
   m_CullTransparentMesh: 1
+--- !u!1001 &752126716
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 3991148071352381632, guid: 6e45c7dddfeed5d4f8b9babb5b24632d, type: 3}
+      propertyPath: menuMusic.Path
+      value: event:/Music/Main Menu
+      objectReference: {fileID: 0}
+    - target: {fileID: 3991148071352381632, guid: 6e45c7dddfeed5d4f8b9babb5b24632d, type: 3}
+      propertyPath: menuMusic.Guid.Data1
+      value: -1960002322
+      objectReference: {fileID: 0}
+    - target: {fileID: 3991148071352381632, guid: 6e45c7dddfeed5d4f8b9babb5b24632d, type: 3}
+      propertyPath: menuMusic.Guid.Data2
+      value: 1182017938
+      objectReference: {fileID: 0}
+    - target: {fileID: 3991148071352381632, guid: 6e45c7dddfeed5d4f8b9babb5b24632d, type: 3}
+      propertyPath: menuMusic.Guid.Data3
+      value: -619477569
+      objectReference: {fileID: 0}
+    - target: {fileID: 3991148071352381632, guid: 6e45c7dddfeed5d4f8b9babb5b24632d, type: 3}
+      propertyPath: menuMusic.Guid.Data4
+      value: 1545196550
+      objectReference: {fileID: 0}
+    - target: {fileID: 5728617908785077519, guid: 6e45c7dddfeed5d4f8b9babb5b24632d, type: 3}
+      propertyPath: m_Name
+      value: AudioManager
+      objectReference: {fileID: 0}
+    - target: {fileID: 6058459725655230881, guid: 6e45c7dddfeed5d4f8b9babb5b24632d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 34.95761
+      objectReference: {fileID: 0}
+    - target: {fileID: 6058459725655230881, guid: 6e45c7dddfeed5d4f8b9babb5b24632d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6058459725655230881, guid: 6e45c7dddfeed5d4f8b9babb5b24632d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -168.00992
+      objectReference: {fileID: 0}
+    - target: {fileID: 6058459725655230881, guid: 6e45c7dddfeed5d4f8b9babb5b24632d, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6058459725655230881, guid: 6e45c7dddfeed5d4f8b9babb5b24632d, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6058459725655230881, guid: 6e45c7dddfeed5d4f8b9babb5b24632d, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6058459725655230881, guid: 6e45c7dddfeed5d4f8b9babb5b24632d, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6058459725655230881, guid: 6e45c7dddfeed5d4f8b9babb5b24632d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6058459725655230881, guid: 6e45c7dddfeed5d4f8b9babb5b24632d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6058459725655230881, guid: 6e45c7dddfeed5d4f8b9babb5b24632d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 6e45c7dddfeed5d4f8b9babb5b24632d, type: 3}
 --- !u!1 &830941800
 GameObject:
   m_ObjectHideFlags: 0
@@ -1751,6 +1852,18 @@ MonoBehaviour:
       - m_Target: {fileID: 1109976391}
         m_TargetAssemblyTypeName: MenuButtons, Assembly-CSharp
         m_MethodName: PlayLevel2
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1109976391}
+        m_TargetAssemblyTypeName: MenuButtons, Assembly-CSharp
+        m_MethodName: PlayClickSound
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -2353,6 +2466,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 1109976391}
+        m_TargetAssemblyTypeName: MenuButtons, Assembly-CSharp
+        m_MethodName: PlayClickSound
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1105857631
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2607,6 +2732,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 1109976391}
+        m_TargetAssemblyTypeName: MenuButtons, Assembly-CSharp
+        m_MethodName: PlayClickSound
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1370833859
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2731,6 +2868,18 @@ MonoBehaviour:
       - m_Target: {fileID: 1109976391}
         m_TargetAssemblyTypeName: MenuButtons, Assembly-CSharp
         m_MethodName: PlayLevel1
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1109976391}
+        m_TargetAssemblyTypeName: MenuButtons, Assembly-CSharp
+        m_MethodName: PlayClickSound
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -3147,6 +3296,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 1109976391}
+        m_TargetAssemblyTypeName: MenuButtons, Assembly-CSharp
+        m_MethodName: PlayClickSound
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1624752095
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3407,6 +3568,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 1109976391}
+        m_TargetAssemblyTypeName: MenuButtons, Assembly-CSharp
+        m_MethodName: PlayClickSound
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1802932983
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3619,6 +3792,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 1109976391}
+        m_TargetAssemblyTypeName: MenuButtons, Assembly-CSharp
+        m_MethodName: PlayClickSound
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1970864849
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3747,6 +3932,18 @@ MonoBehaviour:
         m_Arguments:
           m_ObjectArgument: {fileID: 830941800}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1109976391}
+        m_TargetAssemblyTypeName: MenuButtons, Assembly-CSharp
+        m_MethodName: PlayClickSound
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
@@ -3950,3 +4147,4 @@ SceneRoots:
   - {fileID: 1645762212}
   - {fileID: 1109976390}
   - {fileID: 155231500}
+  - {fileID: 752126716}

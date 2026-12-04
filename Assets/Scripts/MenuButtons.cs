@@ -29,6 +29,11 @@ public class MenuButtons : MonoBehaviour
     currentPanel = panel;
   }
 
+  public void PlayClickSound()
+  {
+      AudioManager.instance.playOneShot("menu_click");
+  }
+
   public void Quit()
   {
     Debug.Log("Quit button pressed.");
