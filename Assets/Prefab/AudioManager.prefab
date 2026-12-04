@@ -156,3 +156,10 @@ MonoBehaviour:
       Data3: -1750140009
       Data4: 1048975115
     Path: event:/Music/Level 03/Music
+  creditMusic:
+    Guid:
+      Data1: 1364396286
+      Data2: 1211173229
+      Data3: -1747492222
+      Data4: 2020679492
+    Path: event:/Music/Credits

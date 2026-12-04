@@ -3,7 +3,7 @@ using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-public class CreditScroller : MonoBehaviour
+public class CreditsScroller : MonoBehaviour
 {
   [SerializeField]
   private float scrollSpeed = 80f;
