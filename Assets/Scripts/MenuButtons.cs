@@ -28,6 +28,11 @@ public class MenuButtons : MonoBehaviour
     ScreenFader.FadeToScene("Library");
   }
 
+  public void PlayCredits()
+  {
+    SceneManager.LoadScene("creditTest");
+  }
+
   public void ShowPanel(GameObject panel)
   {
     currentPanel.SetActive(false);
