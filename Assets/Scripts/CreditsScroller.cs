@@ -29,7 +29,11 @@ public class CreditScroller : MonoBehaviour
   {
     rectTransform = GetComponent<RectTransform>();
 
+    LayoutRebuilder.ForceRebuildLayoutImmediate(rectTransform);
+
     float canvasHeight = GetComponentInParent<Canvas>().GetComponent<RectTransform>().rect.height;
+    Debug.Log($"canvasHeight: {canvasHeight}");
+    Debug.Log(rectTransform.rect.height);
     endYPosition = rectTransform.rect.height + canvasHeight + buffer;
 
     if (skipProgressImage != null)
