@@ -149,3 +149,10 @@ MonoBehaviour:
       Data3: -27421554
       Data4: -1826177335
     Path: event:/SFX/Level 02/firefly
+  level03Music:
+    Guid:
+      Data1: 1477429012
+      Data2: 1089634017
+      Data3: -1750140009
+      Data4: 1048975115
+    Path: event:/Music/Level 03/Music

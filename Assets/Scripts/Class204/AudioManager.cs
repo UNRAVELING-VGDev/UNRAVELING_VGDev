@@ -36,11 +36,15 @@ public class AudioManager : MonoBehaviour
     [SerializeField] private EventReference hallMonitorDash;
     [SerializeField] private EventReference fireflyBuzz;
 
+    [Header("Level 03")]
+    [SerializeField] private EventReference level03Music;
+
 
     private EventInstance menuMusicInstance;
     private EventInstance level01MusicInstance;
     private EventInstance level02MusicInstance;
     private EventInstance level02BossMusicInstance;
+    private EventInstance level03MusicInstance;
     private EventInstance teacherStaredownSFXInstance;
     private EventInstance clayHeartbeatSFXInstance;
 
@@ -66,6 +70,24 @@ public class AudioManager : MonoBehaviour
         }
     }
 
+    void Start()
+    {
+        setBusVolume("Music", getBusVolume("Music"));
+        setBusVolume("SFX", getBusVolume("SFX"));
+    }
+
+    // volume is 0..1 and is remembered between sessions
+    public void setBusVolume(string bus, float volume)
+    {
+        RuntimeManager.GetBus("bus:/" + bus).setVolume(volume);
+        PlayerPrefs.SetFloat("volume_" + bus, volume);
+    }
+
+    public float getBusVolume(string bus)
+    {
+        return PlayerPrefs.GetFloat("volume_" + bus, 1f);
+    }
+
     void OnEnable()
     {
         LevelClock.onStageChange += OnStageChange;
@@ -77,6 +99,7 @@ public class AudioManager : MonoBehaviour
         level01MusicInstance.setCallback(level01MusicCallback, EVENT_CALLBACK_TYPE.TIMELINE_MARKER);
         level02MusicInstance = CreateInstance(level02Music);
         level02BossMusicInstance = CreateInstance(level02BossMusic);
+        level03MusicInstance = CreateInstance(level03Music);
 
 
         teacherStaredownSFXInstance = CreateInstance(teacherStaredownSFX);
@@ -93,6 +116,7 @@ public class AudioManager : MonoBehaviour
         level01MusicInstance.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
         level02MusicInstance.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
         level02BossMusicInstance.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
+        level03MusicInstance.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
         if (clayHeartbeatSFXInstance.isValid())
         {
             clayHeartbeatSFXInstance.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
@@ -213,6 +237,10 @@ public class AudioManager : MonoBehaviour
                 level02BossMusicInstance.start();
                 break;
 
+            case "level03_music":
+                level03MusicInstance.start();
+                break;
+
             case "teacher_staredown":
                 setGlobalParameter("Teacher Stare End", 0);
                 teacherStaredownSFXInstance.start();
@@ -242,6 +270,10 @@ public class AudioManager : MonoBehaviour
 
             case "level02_boss_music":
                 level02BossMusicInstance.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
+                break;
+
+            case "level03_music":
+                level03MusicInstance.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
                 break;
 
             case "teacher_staredown":
@@ -276,6 +308,10 @@ public class AudioManager : MonoBehaviour
 
             case "level02_boss_music":
                 eventInstance = level02BossMusicInstance;
+                break;
+
+            case "level03_music":
+                eventInstance = level03MusicInstance;
                 break;
 
             default:
@@ -325,6 +361,7 @@ public class AudioManager : MonoBehaviour
             stopEvent("teacher_staredown");
             stopEvent("level02_music");
             stopEvent("level02_boss_music");
+            stopEvent("level03_music");
             startEvent("menu_music");
         }
         else
@@ -340,6 +377,10 @@ public class AudioManager : MonoBehaviour
         {
             stopEvent("level02_music");
             startEvent("level02_boss_music");
+        }
+        else if (scene.name == "Library" && !isEventPlaying("level03_music"))
+        {
+            startEvent("level03_music");
         }
     }
 

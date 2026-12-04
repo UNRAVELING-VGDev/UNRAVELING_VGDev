@@ -10,7 +10,8 @@ public class LightBeamAdjustment : MonoBehaviour
     [Header("Beam")]
     public Material beamMaterial;
     public Transform lightSource;
-    [Min(0.001f)] public float beamThickness = 0.2f;
+    [Tooltip("Width of the beam, both how it looks and how wide an area it hits.")]
+    [Min(0.001f)] public float beamThickness = 0.5f;
     [Min(0.01f)] public float maxDistance = 30f;
     public CentipedeBoss centipede;
     [Min(0f)] public float beamDamage = 1f;
@@ -31,8 +32,10 @@ public class LightBeamAdjustment : MonoBehaviour
 
     readonly List<GameObject> _beams = new List<GameObject>();
     RaycastHit[] _hits = new RaycastHit[64];
+    RaycastHit[] _targetHits = new RaycastHit[64];
     readonly List<BeamTarget> _damageTargets = new List<BeamTarget>(2);
-    readonly HashSet<Centipede> _segmentHits = new HashSet<Centipede>();
+    readonly HashSet<Centipede> _smallHits = new HashSet<Centipede>();
+    bool _bossHit;
     int _hitCount;
     Light _handLight;
     Transform _owner;
@@ -91,6 +94,8 @@ public class LightBeamAdjustment : MonoBehaviour
     int TraceBeam(Vector3 origin, Vector3 direction)
     {
         _damageTargets.Clear();
+        _smallHits.Clear();
+        _bossHit = false;
         float remaining = Mathf.Max(0f, maxDistance);
         int count = 0;
         int reflections = Mathf.Clamp(maxReflections, 0, 1);
@@ -102,18 +107,14 @@ public class LightBeamAdjustment : MonoBehaviour
                 break;
 
             DrawBeam(count++, origin, direction, length);
-            RecordSmallTargets(length);
+            RecordTargets(origin, direction, length);
             remaining -= length;
             if (!hitSomething)
                 break;
 
-            CentipedeBoss target = hit.collider.GetComponentInParent<CentipedeBoss>();
-            if (target != null)
-            {
-                if (centipede == null || target == centipede)
-                    _damageTargets.Add(new BeamTarget { boss = target });
+            // the beam stops at the boss
+            if (hit.collider.GetComponentInParent<CentipedeBoss>() != null)
                 break;
-            }
 
             direction = Vector3.Reflect(direction, hit.normal).normalized;
             float offset = Mathf.Min(0.01f, remaining);
@@ -123,18 +124,39 @@ public class LightBeamAdjustment : MonoBehaviour
         return count;
     }
 
-    void RecordSmallTargets(float length)
+    // finds the boss and small centipedes anywhere inside this segment's full width.
+    // Walls and reflections still follow the beam's thin centre line (TryRaycast).
+    void RecordTargets(Vector3 origin, Vector3 direction, float length)
     {
-        _segmentHits.Clear();
-        for (int i = 0; i < _hitCount; i++)
+        int count;
+        while (true)
         {
-            RaycastHit hit = _hits[i];
-            if (hit.collider == null || hit.distance > length
-                || (_owner != null && hit.collider.transform.IsChildOf(_owner)))
+            count = Physics.SphereCastNonAlloc(origin, beamThickness * 0.5f, direction, _targetHits, length,
+                Physics.DefaultRaycastLayers, QueryTriggerInteraction.Collide);
+            if (count < _targetHits.Length)
+                break;
+            System.Array.Resize(ref _targetHits, _targetHits.Length * 2);
+        }
+
+        for (int i = 0; i < count; i++)
+        {
+            Collider col = _targetHits[i].collider;
+            if (col == null || (_owner != null && col.transform.IsChildOf(_owner)))
                 continue;
 
-            Centipede small = hit.collider.GetComponentInParent<Centipede>();
-            if (small != null && _segmentHits.Add(small))
+            CentipedeBoss boss = col.GetComponentInParent<CentipedeBoss>();
+            if (boss != null)
+            {
+                if (!_bossHit && (centipede == null || boss == centipede))
+                {
+                    _bossHit = true;
+                    _damageTargets.Add(new BeamTarget { boss = boss });
+                }
+                continue;
+            }
+
+            Centipede small = col.GetComponentInParent<Centipede>();
+            if (small != null && _smallHits.Add(small))
                 _damageTargets.Add(new BeamTarget { small = small });
         }
     }

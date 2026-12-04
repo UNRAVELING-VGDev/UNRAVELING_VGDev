@@ -31,6 +31,7 @@ public class CutsceneManager : MonoBehaviour
 
     private FMOD.Sound sound;
     private FMOD.Channel channel;
+    private FMOD.Studio.Bus musicBus;
 
     public static void Play(string clipName, string sceneAfter)
     {
@@ -80,8 +81,12 @@ public class CutsceneManager : MonoBehaviour
             Debug.LogWarning($"CutsceneManager: couldn't open cutscene audio '{path}' ({result}), playing without sound.");
             return;
         }
-        core.getMasterChannelGroup(out FMOD.ChannelGroup master);
-        core.playSound(sound, master, true, out channel);
+        // play through bus:/Music so the music volume setting applies
+        musicBus = FMODUnity.RuntimeManager.GetBus("bus:/Music");
+        musicBus.lockChannelGroup();
+        FMODUnity.RuntimeManager.StudioSystem.flushCommands();
+        musicBus.getChannelGroup(out FMOD.ChannelGroup music);
+        core.playSound(sound, music, true, out channel);
     }
 
     private void Update()
@@ -147,5 +152,6 @@ public class CutsceneManager : MonoBehaviour
     {
         if (channel.hasHandle()) channel.stop();
         if (sound.hasHandle()) sound.release();
+        if (musicBus.isValid()) musicBus.unlockChannelGroup();
     }
 }
