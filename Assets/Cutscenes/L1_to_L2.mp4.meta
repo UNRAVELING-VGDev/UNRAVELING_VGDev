@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: e962a2960789e480e85a9edfe37dc392
+guid: 97dc9b95884ca418e9d45c5d1cdd2dbd
 VideoClipImporter:
   externalObjects: {}
   serializedVersion: 3
@@ -18,8 +18,8 @@ VideoClipImporter:
       codec: 0
       resizeFormat: 0
       aspectRatio: 0
-      customWidth: 3840
-      customHeight: 2160
+      customWidth: 1920
+      customHeight: 1080
       bitrateMode: 2
       spatialQuality: 2
   userData: 
