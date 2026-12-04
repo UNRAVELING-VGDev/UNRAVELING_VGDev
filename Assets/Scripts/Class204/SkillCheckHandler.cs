@@ -125,14 +125,14 @@ public class SkillCheckHandler : MonoBehaviour
         rt = GetComponent<RectTransform>();
         mat = zoneRT.GetComponent<RawImage>().material;
 
-        if (rt == null || backgroundRT == null || zoneRT == null || spinnerRT == null || centerAnimRT == null || centerAnimator == null) {
+        if (rt == null || backgroundRT == null || zoneRT == null || spinnerRT == null) {
             return;
         }
 
         rt.anchoredPosition = canvasPosition;
         backgroundRT.anchoredPosition = Vector2.zero;
         zoneRT.anchoredPosition = new Vector2(0, 1.5f);
-        centerAnimRT.anchoredPosition = new Vector2(0, -8f);
+        if (centerAnimRT != null) centerAnimRT.anchoredPosition = new Vector2(0, -8f);   // optional: only if the center animation is set up in this scene
 
         int textureID = Shader.PropertyToID("_imageTexture");
         mat.SetTexture(textureID, zoneRT.GetComponent<RawImage>().texture);
