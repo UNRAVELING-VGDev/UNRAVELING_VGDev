@@ -2969,7 +2969,7 @@ MonoBehaviour:
   m_OverrideVoxelSize: 0
   m_VoxelSize: 0.16666667
   m_MinRegionArea: 2
-  m_NavMeshData: {fileID: 23800000, guid: d665b73fe9363ec49bee446366bbfb2b, type: 2}
+  m_NavMeshData: {fileID: 23800000, guid: d58bed6985c58ab4285344e6b6f64608, type: 2}
   m_BuildHeightMesh: 0
 --- !u!1 &410304877
 GameObject:
@@ -11304,7 +11304,7 @@ Transform:
   m_GameObject: {fileID: 1957118957}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0.7071068, w: 0.7071068}
-  m_LocalPosition: {x: -7.126, y: 4.039, z: -28.399}
+  m_LocalPosition: {x: -7.87, y: 1.9, z: -28.399}
   m_LocalScale: {x: 0.2, y: 0.3, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -11653,6 +11653,8 @@ GameObject:
   - component: {fileID: 2026286944}
   - component: {fileID: 2026286943}
   - component: {fileID: 2026286942}
+  - component: {fileID: 2026286946}
+  - component: {fileID: 2026286947}
   m_Layer: 0
   m_Name: Mirror
   m_TagString: Untagged
@@ -11755,6 +11757,36 @@ Transform:
   - {fileID: 1702711796}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: -90, y: 0, z: 0}
+--- !u!114 &2026286946
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2026286941}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ce21c4fca2df4cb3bd1c1aec932ab2a2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlanarMirror
+  mirrorCamera: {fileID: 0}
+  viewer: {fileID: 0}
+--- !u!114 &2026286947
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2026286941}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b667d638a3bd19a43aa0945772285483, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LibraryComplete
+  effectStartDistance: 15
+  endDistance: 1.5
+  maxHeartrateMultiplier: 2
+  nextScene: MainMenu
 --- !u!1 &2033965322
 GameObject:
   m_ObjectHideFlags: 0

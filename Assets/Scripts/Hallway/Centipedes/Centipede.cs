@@ -533,7 +533,7 @@ public class Centipede : MonoBehaviour
       ParanoiaMeter paranoia = _playerTarget.GetComponentInParent<ParanoiaMeter>();
       PlayerControl movement = _playerTarget.GetComponentInParent<PlayerControl>();
       if (paranoia != null && (movement == null || !movement.IsInvulnerable))
-        paranoia.Add(_paranoiaPerHit, true);
+        paranoia.Hurt(_paranoiaPerHit);
       Despawn();
       return;
     }

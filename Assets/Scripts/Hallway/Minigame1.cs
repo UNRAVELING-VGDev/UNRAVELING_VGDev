@@ -13,6 +13,8 @@ public class Minigame1 : MonoBehaviour {
     [SerializeField] Transform center;
     [SerializeField] float spawnRadius = 8f;
     [SerializeField] Transform player;
+    [Tooltip("Paranoia added when a dash hits the player. The bar holds 100 in level 2, so this is % of health.")]
+    [Min(0f)] [SerializeField] float paranoiaPerHit = 15f;
 
     [Header("Smoothing")]
     [Tooltip("Seconds it takes to grow in after appearing (part of the warning delay).")]
@@ -36,6 +38,7 @@ public class Minigame1 : MonoBehaviour {
     private bool visible = true;
     private int dashCount = 0;
     private Renderer[] renderers;
+    private DuckController duck;
     private Vector3 baseScale;
     protected bool hasHit = false;
 
@@ -49,6 +52,8 @@ public class Minigame1 : MonoBehaviour {
         endPos = startPos + Vector3.back * dashDistance;
         if (player == null) {
             Debug.LogWarning("Minigame1: no player assigned!", this);
+        } else {
+            duck = player.GetComponent<DuckController>();
         }
         renderers = GetComponentsInChildren<Renderer>();
         SetVisible(false);
@@ -226,8 +231,14 @@ public class Minigame1 : MonoBehaviour {
         }
 
         if (player != null && other.transform.IsChildOf(player)) {
+            // ducking only lowers the camera, so the dash passes over a ducking player here
+            if (duck != null && duck.IsDucking) {
+                return;
+            }
             hasHit = true;
             Debug.Log("hallmonitor: hit (minigame1)"+timer);
+            ParanoiaMeter paranoia = FindFirstObjectByType<ParanoiaMeter>();
+            if (paranoia != null) paranoia.Hurt(paranoiaPerHit);
         }
     }
 }
