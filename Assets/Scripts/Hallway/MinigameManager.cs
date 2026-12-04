@@ -50,6 +50,7 @@ public class MinigameManager : MonoBehaviour
     {
         nextIndex = 0;
         hasSavedPosition = false;
+        ParanoiaMeter.ClearCarried();
     }
 
     //for testing purposes (seeing the checkpoints)

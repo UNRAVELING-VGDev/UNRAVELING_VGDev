@@ -2336,7 +2336,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ParanoiaMeter
   paranoiaLevel: 0
   maxParanoia: 100
-  recoveryPerSecond: 1
+  recoveryPerSecond: 0.5
   paranoiaText: {fileID: 0}
   paranoiaUI: {fileID: 790002002}
 --- !u!114 &790002031
