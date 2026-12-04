@@ -28,6 +28,11 @@ public class MenuButtons : MonoBehaviour
     ScreenFader.FadeToScene("Library");
   }
 
+  public void PlayCredits()
+  {
+    SceneManager.LoadScene("Credits");
+  }
+
   public void ShowPanel(GameObject panel)
   {
     currentPanel.SetActive(false);
@@ -37,7 +42,7 @@ public class MenuButtons : MonoBehaviour
 
   public void PlayClickSound()
   {
-      AudioManager.instance.playOneShot("menu_click");
+    AudioManager.instance.playOneShot("menu_click");
   }
 
   public void Quit()

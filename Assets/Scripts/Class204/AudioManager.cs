@@ -39,12 +39,16 @@ public class AudioManager : MonoBehaviour
     [Header("Level 03")]
     [SerializeField] private EventReference level03Music;
 
+    [Header("Credit")]
+    [SerializeField] private EventReference creditMusic;
+
 
     private EventInstance menuMusicInstance;
     private EventInstance level01MusicInstance;
     private EventInstance level02MusicInstance;
     private EventInstance level02BossMusicInstance;
     private EventInstance level03MusicInstance;
+    private EventInstance creditMusicInstance;
     private EventInstance teacherStaredownSFXInstance;
     private EventInstance clayHeartbeatSFXInstance;
 
@@ -100,6 +104,7 @@ public class AudioManager : MonoBehaviour
         level02MusicInstance = CreateInstance(level02Music);
         level02BossMusicInstance = CreateInstance(level02BossMusic);
         level03MusicInstance = CreateInstance(level03Music);
+        creditMusicInstance = CreateInstance(creditMusic);
 
 
         teacherStaredownSFXInstance = CreateInstance(teacherStaredownSFX);
@@ -117,6 +122,7 @@ public class AudioManager : MonoBehaviour
         level02MusicInstance.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
         level02BossMusicInstance.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
         level03MusicInstance.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
+        creditMusicInstance.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
         if (clayHeartbeatSFXInstance.isValid())
         {
             clayHeartbeatSFXInstance.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
@@ -241,6 +247,10 @@ public class AudioManager : MonoBehaviour
                 level03MusicInstance.start();
                 break;
 
+            case "credit_music":
+                creditMusicInstance.start();
+                break;
+
             case "teacher_staredown":
                 setGlobalParameter("Teacher Stare End", 0);
                 teacherStaredownSFXInstance.start();
@@ -274,6 +284,10 @@ public class AudioManager : MonoBehaviour
 
             case "level03_music":
                 level03MusicInstance.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
+                break;
+
+            case "credit_music":
+                creditMusicInstance.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
                 break;
 
             case "teacher_staredown":
@@ -312,6 +326,10 @@ public class AudioManager : MonoBehaviour
 
             case "level03_music":
                 eventInstance = level03MusicInstance;
+                break;
+
+            case "credit_music":
+                eventInstance = creditMusicInstance;
                 break;
 
             default:
@@ -381,6 +399,10 @@ public class AudioManager : MonoBehaviour
         else if (scene.name == "Library" && !isEventPlaying("level03_music"))
         {
             startEvent("level03_music");
+        }
+        else if (scene.name == "Credits" && !isEventPlaying("credit_music"))
+        {
+          startEvent("credit_music");
         }
     }
 
