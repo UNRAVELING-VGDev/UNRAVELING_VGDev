@@ -39,7 +39,8 @@ public class GameOverMenu : MonoBehaviour
     }
     public void MainMenu()
     {
-        Time.timeScale = 1f;                      
+        AudioManager.instance.playOneShot("menu_click");
+        Time.timeScale = 1f;
         ParanoiaVFXFeature.SetTension(0f);    
         Cursor.lockState = CursorLockMode.None; 
         Cursor.visible = true;
@@ -49,6 +50,7 @@ public class GameOverMenu : MonoBehaviour
     // hook this to the Restart button
     public void Restart()
     {
+        AudioManager.instance.playOneShot("menu_click");
         Time.timeScale = 1f;
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
@@ -56,6 +58,7 @@ public class GameOverMenu : MonoBehaviour
     // hook this to the Exit button
     public void Exit()
     {
+        AudioManager.instance.playOneShot("menu_click");
         Time.timeScale = 1f;
 
         if (!string.IsNullOrEmpty(mainMenuScene)) {

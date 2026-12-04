@@ -22,6 +22,8 @@ public class AudioManager : MonoBehaviour
     [Header("Level 01")]
     [SerializeField] private EventReference level01Music;
 
+    [SerializeField] private EventReference diverSFX;
+    [SerializeField] private EventReference weaverSFX;
     [SerializeField] private EventReference teacherStaredownSFX;
     [SerializeField] private EventReference teacherChalkWriteSFX;
 
@@ -57,6 +59,7 @@ public class AudioManager : MonoBehaviour
     {
         LevelClock.onStageChange += OnStageChange;
         SceneManager.sceneLoaded += OnSceneLoaded;
+        LoseState.onGameOver += OnGameOver;
 
         menuMusicInstance = CreateInstance(menuMusic);
         level01MusicInstance = CreateInstance(level01Music);
@@ -71,6 +74,7 @@ public class AudioManager : MonoBehaviour
     {
         LevelClock.onStageChange -= OnStageChange;
         SceneManager.sceneLoaded -= OnSceneLoaded;
+        LoseState.onGameOver -= OnGameOver;
         menuMusicInstance.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
         level01MusicInstance.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
         if (clayHeartbeatSFXInstance.isValid())
@@ -111,6 +115,20 @@ public class AudioManager : MonoBehaviour
 
             default:
                 return;
+        }
+    }
+
+    public void playOneShotAttached(string sound, GameObject target)
+    {
+        switch (sound)
+        {
+            case "diver":
+                RuntimeManager.PlayOneShotAttached(diverSFX, target);
+                break;
+
+            case "weaver":
+                RuntimeManager.PlayOneShotAttached(weaverSFX, target);
+                break;
         }
     }
 
@@ -194,6 +212,11 @@ public class AudioManager : MonoBehaviour
         isPauseSnapshotActive = !isPauseSnapshotActive;
     }
 
+
+    void OnGameOver()
+    {
+        RuntimeManager.GetBus("bus:/").stopAllEvents(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
+    }
 
     void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {

@@ -1484,8 +1484,28 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 3991148071352381632, guid: 6e45c7dddfeed5d4f8b9babb5b24632d, type: 3}
+      propertyPath: diverSFX.Path
+      value: event:/SFX/Level 01/Diver
+      objectReference: {fileID: 0}
+    - target: {fileID: 3991148071352381632, guid: 6e45c7dddfeed5d4f8b9babb5b24632d, type: 3}
       propertyPath: menuMusic.Path
       value: event:/Music/Main Menu
+      objectReference: {fileID: 0}
+    - target: {fileID: 3991148071352381632, guid: 6e45c7dddfeed5d4f8b9babb5b24632d, type: 3}
+      propertyPath: diverSFX.Guid.Data1
+      value: 211218919
+      objectReference: {fileID: 0}
+    - target: {fileID: 3991148071352381632, guid: 6e45c7dddfeed5d4f8b9babb5b24632d, type: 3}
+      propertyPath: diverSFX.Guid.Data2
+      value: 1298385444
+      objectReference: {fileID: 0}
+    - target: {fileID: 3991148071352381632, guid: 6e45c7dddfeed5d4f8b9babb5b24632d, type: 3}
+      propertyPath: diverSFX.Guid.Data3
+      value: 1223041421
+      objectReference: {fileID: 0}
+    - target: {fileID: 3991148071352381632, guid: 6e45c7dddfeed5d4f8b9babb5b24632d, type: 3}
+      propertyPath: diverSFX.Guid.Data4
+      value: -24398969
       objectReference: {fileID: 0}
     - target: {fileID: 3991148071352381632, guid: 6e45c7dddfeed5d4f8b9babb5b24632d, type: 3}
       propertyPath: menuMusic.Guid.Data1

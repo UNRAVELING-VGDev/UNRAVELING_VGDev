@@ -4874,6 +4874,7 @@ GameObject:
   - component: {fileID: 1514480551}
   - component: {fileID: 1514480552}
   - component: {fileID: 1514480553}
+  - component: {fileID: 1514480554}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -4970,6 +4971,20 @@ MonoBehaviour:
   maxParanoia: 200
   paranoiaText: {fileID: 763435374}
   paranoiaUI: {fileID: 1334577148}
+--- !u!114 &1514480554
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1514480548}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 73c40a7118dff5f439f0d3817f97bd6e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HeartbeatPlayer
+  maxHeartrateMultiplier: 2
+  source: {fileID: 0}
 --- !u!1 &1530475373
 GameObject:
   m_ObjectHideFlags: 0
@@ -6506,6 +6521,66 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 3991148071352381632, guid: 6e45c7dddfeed5d4f8b9babb5b24632d, type: 3}
+      propertyPath: diverSFX.Path
+      value: event:/SFX/Level 01/Diver
+      objectReference: {fileID: 0}
+    - target: {fileID: 3991148071352381632, guid: 6e45c7dddfeed5d4f8b9babb5b24632d, type: 3}
+      propertyPath: menuMusic.Path
+      value: event:/Music/Main Menu
+      objectReference: {fileID: 0}
+    - target: {fileID: 3991148071352381632, guid: 6e45c7dddfeed5d4f8b9babb5b24632d, type: 3}
+      propertyPath: weaverSFX.Path
+      value: event:/SFX/Level 01/Weaver
+      objectReference: {fileID: 0}
+    - target: {fileID: 3991148071352381632, guid: 6e45c7dddfeed5d4f8b9babb5b24632d, type: 3}
+      propertyPath: diverSFX.Guid.Data1
+      value: 211218919
+      objectReference: {fileID: 0}
+    - target: {fileID: 3991148071352381632, guid: 6e45c7dddfeed5d4f8b9babb5b24632d, type: 3}
+      propertyPath: diverSFX.Guid.Data2
+      value: 1298385444
+      objectReference: {fileID: 0}
+    - target: {fileID: 3991148071352381632, guid: 6e45c7dddfeed5d4f8b9babb5b24632d, type: 3}
+      propertyPath: diverSFX.Guid.Data3
+      value: 1223041421
+      objectReference: {fileID: 0}
+    - target: {fileID: 3991148071352381632, guid: 6e45c7dddfeed5d4f8b9babb5b24632d, type: 3}
+      propertyPath: diverSFX.Guid.Data4
+      value: -24398969
+      objectReference: {fileID: 0}
+    - target: {fileID: 3991148071352381632, guid: 6e45c7dddfeed5d4f8b9babb5b24632d, type: 3}
+      propertyPath: menuMusic.Guid.Data1
+      value: -1960002322
+      objectReference: {fileID: 0}
+    - target: {fileID: 3991148071352381632, guid: 6e45c7dddfeed5d4f8b9babb5b24632d, type: 3}
+      propertyPath: menuMusic.Guid.Data2
+      value: 1182017938
+      objectReference: {fileID: 0}
+    - target: {fileID: 3991148071352381632, guid: 6e45c7dddfeed5d4f8b9babb5b24632d, type: 3}
+      propertyPath: menuMusic.Guid.Data3
+      value: -619477569
+      objectReference: {fileID: 0}
+    - target: {fileID: 3991148071352381632, guid: 6e45c7dddfeed5d4f8b9babb5b24632d, type: 3}
+      propertyPath: menuMusic.Guid.Data4
+      value: 1545196550
+      objectReference: {fileID: 0}
+    - target: {fileID: 3991148071352381632, guid: 6e45c7dddfeed5d4f8b9babb5b24632d, type: 3}
+      propertyPath: weaverSFX.Guid.Data1
+      value: -1512998101
+      objectReference: {fileID: 0}
+    - target: {fileID: 3991148071352381632, guid: 6e45c7dddfeed5d4f8b9babb5b24632d, type: 3}
+      propertyPath: weaverSFX.Guid.Data2
+      value: 1274435213
+      objectReference: {fileID: 0}
+    - target: {fileID: 3991148071352381632, guid: 6e45c7dddfeed5d4f8b9babb5b24632d, type: 3}
+      propertyPath: weaverSFX.Guid.Data3
+      value: 1332151740
+      objectReference: {fileID: 0}
+    - target: {fileID: 3991148071352381632, guid: 6e45c7dddfeed5d4f8b9babb5b24632d, type: 3}
+      propertyPath: weaverSFX.Guid.Data4
+      value: -1893732907
+      objectReference: {fileID: 0}
     - target: {fileID: 5728617908785077519, guid: 6e45c7dddfeed5d4f8b9babb5b24632d, type: 3}
       propertyPath: m_Name
       value: AudioManager

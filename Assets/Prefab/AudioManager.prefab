@@ -60,11 +60,11 @@ MonoBehaviour:
     Path: event:/SFX/Clay Hurt
   clayHeartbeatSFX:
     Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
+      Data1: 658839288
+      Data2: 1082454081
+      Data3: 1674959788
+      Data4: 1889994299
+    Path: event:/SFX/Level 01/Heartbeat
   menuClickSFX:
     Guid:
       Data1: -1100296446

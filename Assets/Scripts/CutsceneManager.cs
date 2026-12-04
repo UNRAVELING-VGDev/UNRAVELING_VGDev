@@ -21,8 +21,11 @@ public class CutsceneManager : MonoBehaviour
     private static string cutsceneName = "";
     private static string nextScene = "MainMenu";
 
+    private const float HoldToSkipSeconds = 5f;
+
     private bool ending = false;
     private bool shown = false;
+    private float holdTime = 0f;
 
     public static void Play(string clipName, string sceneAfter)
     {
@@ -75,6 +78,18 @@ public class CutsceneManager : MonoBehaviour
         Keyboard kb = Keyboard.current;
         if (kb != null && (kb.escapeKey.wasPressedThisFrame || kb.spaceKey.wasPressedThisFrame))
             Skip();
+
+        Mouse mouse = Mouse.current;
+        if (mouse != null && mouse.leftButton.isPressed)
+        {
+            holdTime += Time.unscaledDeltaTime;
+            if (holdTime >= HoldToSkipSeconds)
+                Skip();
+        }
+        else
+        {
+            holdTime = 0f;
+        }
     }
 
     private void OnPrepared(VideoPlayer vp)

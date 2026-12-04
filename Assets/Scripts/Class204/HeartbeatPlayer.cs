@@ -10,6 +10,7 @@ public class HeartbeatPlayer : MonoBehaviour
     [SerializeField]
     private AudioSource source;
     private ParanoiaMeter pm;
+    private bool isPlaying;
     private static HeartbeatPlayer _instance;
 
     //call HeartbeatPlayer.Instance()._somefunction_ to use any of its functions
@@ -42,15 +43,14 @@ public class HeartbeatPlayer : MonoBehaviour
         }
     }
 
-    private void Start()
-    {
-        //comment this out if you want some other way to start heartbeat playing
-        PlayHeartbeat();
-    }
-
     void Update()
     {
         if (pm == null || AudioManager.instance == null) return;
+
+        if (pm.paranoiaLevel > 0f && !isPlaying) PlayHeartbeat();
+        else if (pm.paranoiaLevel <= 0f && isPlaying) StopHeartbeat();
+
+        AudioManager.instance.setGlobalParameter("Heartbeat Intensity", pm.Normalized);
 
         //pitch is playback speed, 1.0 is baseline speed
         AudioManager.instance.setHeartbeatPitch((pm.Normalized * (maxHeartrateMultiplier - 1.0f)) + 1.0f);
@@ -59,11 +59,13 @@ public class HeartbeatPlayer : MonoBehaviour
     public void PlayHeartbeat()
     {
         AudioManager.instance.startEvent("heartbeat");
+        isPlaying = true;
     }
 
     public void StopHeartbeat()
     {
         AudioManager.instance.stopEvent("heartbeat");
+        isPlaying = false;
     }
 
     private void OnDisable()
