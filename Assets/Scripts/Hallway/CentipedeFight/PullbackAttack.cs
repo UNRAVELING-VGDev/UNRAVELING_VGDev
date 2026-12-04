@@ -139,6 +139,8 @@ public class PullbackAttack : CentipedeAttack
         Vector3 launchStart = transform.position;
         Vector3 destination = LaunchDestination();
         _hitVolume.SetActive(true);
+        AudioManager.instance.setGlobalParameter("hall monitor evolution", 1);
+        AudioManager.instance.playOneShotAttached("hall_monitor_dash", gameObject);
 
         float elapsed = 0f;
         bool loggedHit = false;
