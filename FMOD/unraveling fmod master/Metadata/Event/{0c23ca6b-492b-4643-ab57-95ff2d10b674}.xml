@@ -116,6 +116,7 @@
 	<object class="MixerBusEffectChain" id="{05d159b3-eb56-4d59-a4e9-cc617c81a23c}">
 		<relationship name="effects">
 			<destination>{547b54ab-d097-44a2-a94a-acbe5dcdaea0}</destination>
+			<destination>{197cbbaf-2fa7-449d-af9f-dcb78d327967}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusPanner" id="{3c50ffef-63bd-4619-98d9-61a9d4df6364}" />
@@ -154,6 +155,11 @@
 	</object>
 	<object class="MixerBusPanner" id="{8799a3ad-3927-4eb1-a892-aee8b1146526}" />
 	<object class="MixerBusFader" id="{547b54ab-d097-44a2-a94a-acbe5dcdaea0}" />
+	<object class="DistortionEffect" id="{197cbbaf-2fa7-449d-af9f-dcb78d327967}">
+		<property name="level">
+			<value>0.24499999</value>
+		</property>
+	</object>
 	<object class="MixerBusFader" id="{a248b4dd-b691-490c-ba87-7dbad8706113}" />
 	<object class="SpatialiserEffect" id="{310aa9b8-3779-4a15-9390-8ddbe650cbfe}">
 		<property name="distanceRolloffType">

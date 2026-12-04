@@ -34,6 +34,7 @@ public class AudioManager : MonoBehaviour
     [SerializeField] private EventReference level02BossMusic;
 
     [SerializeField] private EventReference hallMonitorDash;
+    [SerializeField] private EventReference fireflyBuzz;
 
 
     private EventInstance menuMusicInstance;
@@ -159,6 +160,25 @@ public class AudioManager : MonoBehaviour
     {
         Vector3 position = worldPos ?? Camera.main.transform.position;
         RuntimeManager.PlayOneShot(sound, position);
+    }
+
+    public EventInstance startAttached(string sound, GameObject target)
+    {
+        EventReference eventReference;
+        switch (sound)
+        {
+            case "firefly_buzz":
+                eventReference = fireflyBuzz;
+                break;
+
+            default:
+                return default;
+        }
+
+        EventInstance eventInstance = CreateInstance(eventReference);
+        RuntimeManager.AttachInstanceToGameObject(eventInstance, target);
+        eventInstance.start();
+        return eventInstance;
     }
 
     public EventInstance CreateInstance(EventReference eventReference)

@@ -142,3 +142,10 @@ MonoBehaviour:
       Data3: -6989909
       Data4: 1958088749
     Path: event:/SFX/Level 02/hallmonitor rush
+  fireflyBuzz:
+    Guid:
+      Data1: -1497452584
+      Data2: 1117671414
+      Data3: -27421554
+      Data4: -1826177335
+    Path: event:/SFX/Level 02/firefly

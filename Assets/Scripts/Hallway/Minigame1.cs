@@ -126,7 +126,7 @@ public class Minigame1 : MonoBehaviour {
         transform.position = new Vector3(c.x + Mathf.Cos(angle) * spawnRadius, startPos.y, c.z + Mathf.Sin(angle) * spawnRadius);
         if (player != null)
         {
-            FaceTarget(player.position);
+            FaceTarget(player.position);    
         }
         SetVisible(true);
     }
