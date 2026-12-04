@@ -26,7 +26,7 @@ public abstract class CentipedeAttack : MonoBehaviour
 
         ParanoiaMeter paranoia = player.GetComponentInParent<ParanoiaMeter>();
         if (paranoia != null)
-            paranoia.Add(paranoiaAmount, true);
+            paranoia.Hurt(paranoiaAmount);
     }
 
     public void Play()

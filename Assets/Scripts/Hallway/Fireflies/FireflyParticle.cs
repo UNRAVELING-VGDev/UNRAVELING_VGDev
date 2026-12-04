@@ -51,6 +51,10 @@ public class FireflyParticle : MonoBehaviour
   [SerializeField]
   private float _hitRadius = 0.4f;
 
+  [Tooltip("Paranoia added when it hits the player. The bar holds 100 in level 2, so this is % of health.")]
+  [Min(0f)] [SerializeField]
+  private float _paranoiaPerHit = 8f;
+
   [Header("Glow")]
   [SerializeField]
   private Renderer _glowRenderer;
@@ -349,6 +353,8 @@ public class FireflyParticle : MonoBehaviour
     if ((_playerTarget.position - transform.position).sqrMagnitude <= _hitRadius * _hitRadius)
     {
       Debug.Log($"{name} hit the player");
+      ParanoiaMeter paranoia = FindFirstObjectByType<ParanoiaMeter>();
+      if (paranoia != null) paranoia.Hurt(_paranoiaPerHit);
       Despawn();
       return;
     }

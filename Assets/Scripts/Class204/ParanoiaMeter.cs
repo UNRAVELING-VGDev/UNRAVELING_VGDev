@@ -9,6 +9,13 @@ public class ParanoiaMeter : MonoBehaviour
     [Tooltip("Paranoia that drains away on its own each second. 0 = none.")]
     [Min(0f)] public float recoveryPerSecond = 0f;
 
+    [Tooltip("Starts at the paranoia the last carry-over meter ended with (level 2 hallway and minigames).")]
+    public bool carryOver = false;
+    private static float carried;
+
+    // dying or leaving to the main menu starts the next carry-over meter empty
+    public static void ClearCarried() => carried = 0f;
+
     public TextMeshProUGUI paranoiaText;
 
     public ParanoiaUI paranoiaUI;
@@ -31,6 +38,7 @@ public class ParanoiaMeter : MonoBehaviour
 
     void Start()
     {
+        if (carryOver) paranoiaLevel = carried;
         ParanoiaVFXFeature.SetTension(paranoiaLevel / maxParanoia);
         if (paranoiaUI != null) paranoiaUI.UpdateParanoiaUI();
     }
@@ -50,9 +58,18 @@ public class ParanoiaMeter : MonoBehaviour
         if (paranoiaUI != null) paranoiaUI.UpdateParanoiaUI();
     }
 
+    // an enemy hit: fills the bar regardless of the lock and plays Clay's hurt sound
+    public void Hurt(float amount)
+    {
+        if (IsMaxed) return;
+        Add(amount, true);
+        AudioManager.instance.playOneShot("clay_hurt");
+    }
+
     void Update()
     {
-        if (recoveryPerSecond > 0f && paranoiaLevel > 0f)
+        // a full bar stays full so the lose check always sees it
+        if (recoveryPerSecond > 0f && paranoiaLevel > 0f && !IsMaxed)
             Add(-recoveryPerSecond * Time.deltaTime);
 
         if (paranoiaText != null)
@@ -61,6 +78,7 @@ public class ParanoiaMeter : MonoBehaviour
 
     private void OnDestroy()
     {
+        if (carryOver) carried = IsMaxed ? 0f : paranoiaLevel;
         ParanoiaVFXFeature.SetTension(0f);
     }
 }
