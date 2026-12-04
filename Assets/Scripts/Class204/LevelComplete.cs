@@ -36,7 +36,10 @@ public class LevelComplete : MonoBehaviour
 
     IEnumerator LoadNext()
     {
+        yield return new WaitUntil(() => AudioManager.instance.Level01MusicEnded);
+        HeartbeatPlayer.Instance().enabled = false;
         yield return new WaitForSecondsRealtime(delay);
+        yield return new WaitUntil(() => !AudioManager.instance.isEventPlaying("level01_music"));
 
         ParanoiaVFXFeature.SetTension(0f);
         Time.timeScale = 1f;

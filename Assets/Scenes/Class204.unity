@@ -3508,7 +3508,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LevelComplete
   nextScene: HallwayP1
-  delay: 1.5
+  delay: 0
 --- !u!4 &984207749 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6256547785963360724, guid: 85ea9babcbe5a4ccab95dd66001f2db5, type: 3}

@@ -1,4 +1,6 @@
+using System;
 using System.Collections.Generic;
+using System.Runtime.InteropServices;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using FMODUnity;
@@ -41,6 +43,10 @@ public class AudioManager : MonoBehaviour
     private EventInstance pauseSnapshotInstance;
     private bool isPauseSnapshotActive;
 
+    private static readonly EVENT_CALLBACK level01MusicCallback = OnLevel01MusicMarker;
+    private static volatile bool level01MusicEndReached;
+    public bool Level01MusicEnded => level01MusicEndReached;
+
     void Awake()
     {
         // Who up singling their ton
@@ -63,6 +69,7 @@ public class AudioManager : MonoBehaviour
 
         menuMusicInstance = CreateInstance(menuMusic);
         level01MusicInstance = CreateInstance(level01Music);
+        level01MusicInstance.setCallback(level01MusicCallback, EVENT_CALLBACK_TYPE.TIMELINE_MARKER);
 
 
         teacherStaredownSFXInstance = CreateInstance(teacherStaredownSFX);
@@ -199,8 +206,33 @@ public class AudioManager : MonoBehaviour
         RuntimeManager.StudioSystem.setParameterByName(parameter, value);
     }
 
+    public bool isEventPlaying(string sound)
+    {
+        switch (sound)
+        {
+            case "level01_music":
+                level01MusicInstance.getPlaybackState(out PLAYBACK_STATE state);
+                return state != PLAYBACK_STATE.STOPPED;
+
+            default:
+                return false;
+        }
+    }
+
+    [AOT.MonoPInvokeCallback(typeof(EVENT_CALLBACK))]
+    static FMOD.RESULT OnLevel01MusicMarker(EVENT_CALLBACK_TYPE type, IntPtr instancePtr, IntPtr parameterPtr)
+    {
+        var marker = Marshal.PtrToStructure<TIMELINE_MARKER_PROPERTIES>(parameterPtr);
+        if ((string)marker.name == "End")
+            level01MusicEndReached = true;
+        return FMOD.RESULT.OK;
+    }
+
     public void triggerEnd(string eventName)
     {
+        if (eventName == "Level 01 Music")
+            level01MusicEndReached = false;
+
         setGlobalParameter(eventName + " End", 1);
     }
 
