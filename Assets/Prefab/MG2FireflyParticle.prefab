@@ -68,6 +68,11 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: -5549988239196594857}
   m_SourcePrefab: {fileID: 100100000, guid: 3409e0202e3624352a5cfea1a1341a01, type: 3}
+--- !u!137 &570011295954605451 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 5423404393489911348, guid: 3409e0202e3624352a5cfea1a1341a01, type: 3}
+  m_PrefabInstance: {fileID: 5524469576472452031}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &3368212025837582371 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 7067433361973224348, guid: 3409e0202e3624352a5cfea1a1341a01, type: 3}
@@ -85,16 +90,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d105310370c537147a8178548f557cf8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MinigameFireflyParticle
-  _wanderSpeed: 2
-  _wanderSmoothTime: 0.8
+  _driftSpeed: 1
+  _targetAttempts: 10
+  _bobAmp: 0.15
+  _bobFreq: 1
+  _windupTime: 1
   _lungeSpeed: 15
   _hitRadius: 0.5
-  _waypointTolerance: 0.5
-  _glowRenderer: {fileID: 0}
+  _glowRenderer: {fileID: 570011295954605451}
   _glowColor: {r: 1, g: 0.85, b: 0.3, a: 1}
   _glowIntensity: 6
   _minGlow: 0.5
-  _pulseSpeed: 2
+  _minBlinkPeriod: 1.2
+  _maxBlinkPeriod: 2.5
+  _flashDuration: 0.35
+  _warningPeriod: 0.25
   _emissionProperty: _EmissionColor
+  _lightIntensity: 2
+  _lightOffThreshold: 0.02
   _glowLight: {fileID: 0}
-  _maxLifetime: 20

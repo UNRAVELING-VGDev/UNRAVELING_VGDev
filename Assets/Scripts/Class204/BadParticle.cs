@@ -42,6 +42,12 @@ public class BadParticle : MonoBehaviour
     public ParanoiaMeter paranoia;
     public float paranoiaIncrease = 20f;
 
+    //hit vfx: burst shown in front of the player when this particle hits them
+    [SerializeField] private GameObject hitVfx;
+    public float hitVfxDistance = 0.6f;   // how far from the player's head (toward the particle) it spawns
+    public float hitVfxLifetime = 2f;     // seconds before the spawned effect is cleaned up
+    public bool tintHitVfx = true;        // color the burst to match this particle
+
     //teacher: particles only attack while her back is turned
     public bool cancelWhenTeacherTurns = true;
 
@@ -135,6 +141,7 @@ public class BadParticle : MonoBehaviour
             isHit = true;
             Debug.Log("HIT");
             if (paranoia != null) paranoia.Add(paranoiaIncrease, true);   
+            SpawnHitVfx();
             AudioManager.instance.playOneShot("clay_hurt");
             FinishAttack(AttackOutcome.Hit);
             return;
@@ -148,6 +155,34 @@ public class BadParticle : MonoBehaviour
             AudioManager.instance.playOneShot("clay_dodge", transform.position);
             FinishAttack(AttackOutcome.Dodged);
         }
+    }
+
+    void SpawnHitVfx()
+    {
+        if (hitVfx == null || playerHead == null) return;
+
+        Vector3 dir = transform.position - playerHead.position;
+        if (dir.sqrMagnitude < 0.0001f) dir = playerHead.forward;
+        Vector3 spawnPos = playerHead.position + dir.normalized * hitVfxDistance;
+
+        GameObject fx = Instantiate(hitVfx, spawnPos, Quaternion.identity);
+
+        if (tintHitVfx)
+        {
+            Renderer src = GetComponentInChildren<MeshRenderer>();
+            if (src == null) src = GetComponentInChildren<SkinnedMeshRenderer>();
+            Material srcMat = src != null ? src.sharedMaterial : null;
+            if (srcMat != null)
+            {
+                Color c = srcMat.HasProperty("_BaseColor") ? srcMat.GetColor("_BaseColor")
+                        : srcMat.HasProperty("_Color") ? srcMat.GetColor("_Color")
+                        : Color.white;
+                foreach (ParticleSystemRenderer psr in fx.GetComponentsInChildren<ParticleSystemRenderer>())
+                    if (psr.material.HasProperty("_BaseColor")) psr.material.SetColor("_BaseColor", c);
+            }
+        }
+
+        Destroy(fx, hitVfxLifetime);
     }
 
     void FinishAttack(AttackOutcome outcome)
