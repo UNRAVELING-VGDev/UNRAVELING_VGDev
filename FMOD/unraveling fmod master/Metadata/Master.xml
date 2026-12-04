@@ -17,6 +17,7 @@
 	<object class="MixerBusEffectChain" id="{c3581408-c4da-416a-89f8-5a3c3ebd4a26}">
 		<relationship name="effects">
 			<destination>{c5fd9875-b742-4e68-9be8-8a6623bc8757}</destination>
+			<destination>{2199248f-4b68-4b3e-8579-2a426f81b336}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusPanner" id="{64c06dc7-c88f-4684-b3ad-18582ba922bd}">
@@ -25,4 +26,27 @@
 		</property>
 	</object>
 	<object class="MixerBusFader" id="{c5fd9875-b742-4e68-9be8-8a6623bc8757}" />
+	<object class="MultibandEqEffect" id="{2199248f-4b68-4b3e-8579-2a426f81b336}">
+		<property name="wetDryEnabled">
+			<value>true</value>
+		</property>
+		<property name="wetMix">
+			<value>0</value>
+		</property>
+		<property name="filterTypeB">
+			<value>4</value>
+		</property>
+		<property name="frequencyA">
+			<value>735.727966</value>
+		</property>
+		<property name="frequencyB">
+			<value>87.0767899</value>
+		</property>
+		<property name="qualityA">
+			<value>0.507462025</value>
+		</property>
+		<property name="qualityB">
+			<value>0.423272908</value>
+		</property>
+	</object>
 </objects>

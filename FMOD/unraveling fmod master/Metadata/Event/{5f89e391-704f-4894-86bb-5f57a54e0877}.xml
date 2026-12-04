@@ -5,7 +5,7 @@
 			<value>Footsteps</value>
 		</property>
 		<property name="outputFormat">
-			<value>1</value>
+			<value>2</value>
 		</property>
 		<relationship name="folder">
 			<destination>{30c104b7-18b6-4221-8fb3-988ed3d58d79}</destination>
@@ -179,9 +179,24 @@
 	<object class="MixerBusEffectChain" id="{863cc416-3005-4b25-8807-5a527fe003fa}">
 		<relationship name="effects">
 			<destination>{2ceaf509-f3ff-45c9-b809-10f75309839b}</destination>
+			<destination>{11af6cf6-fa05-4b88-964c-f65a000329a5}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusPanner" id="{bba46919-14e7-4d3b-9321-b56d34850402}" />
 	<object class="MixerBusFader" id="{8856e062-86de-4da2-a528-448249210b11}" />
 	<object class="MixerBusFader" id="{2ceaf509-f3ff-45c9-b809-10f75309839b}" />
+	<object class="SpatialiserEffect" id="{11af6cf6-fa05-4b88-964c-f65a000329a5}">
+		<property name="distanceRolloffType">
+			<value>1</value>
+		</property>
+		<property name="minimumDistance">
+			<value>0</value>
+		</property>
+		<property name="maximumDistance">
+			<value>35</value>
+		</property>
+		<property name="overrideRange">
+			<value>true</value>
+		</property>
+	</object>
 </objects>
