@@ -1,16 +1,21 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using FMODUnity;
 using FMOD.Studio;
+using Unity.VisualScripting;
 
 public class AudioManager : MonoBehaviour
 {
     public static AudioManager instance { get; private set; }
-    
+        
     [Header("General")]
-
     [SerializeField] private EventReference clayDodgeSFX;
     [SerializeField] private EventReference clayHurtSFX;
+    [SerializeField] private EventReference clayHeartbeatSFX;
+
+    [SerializeField] private EventReference menuMusic;
+    [SerializeField] private EventReference menuClickSFX;
 
     [SerializeField] private EventReference pauseSnapshot;
 
@@ -20,10 +25,15 @@ public class AudioManager : MonoBehaviour
     [SerializeField] private EventReference teacherStaredownSFX;
     [SerializeField] private EventReference teacherChalkWriteSFX;
 
+    [Header("Level 02")]
+    [SerializeField] private EventReference level02Music;
+    [SerializeField] private EventReference level02BossMusic;
 
 
+    private EventInstance menuMusicInstance;
     private EventInstance level01MusicInstance;
     private EventInstance teacherStaredownSFXInstance;
+    private EventInstance clayHeartbeatSFXInstance;
 
 
     private EventInstance pauseSnapshotInstance;
@@ -46,17 +56,29 @@ public class AudioManager : MonoBehaviour
     void OnEnable()
     {
         LevelClock.onStageChange += OnStageChange;
+        SceneManager.sceneLoaded += OnSceneLoaded;
+
+        menuMusicInstance = CreateInstance(menuMusic);
         level01MusicInstance = CreateInstance(level01Music);
+
+
         teacherStaredownSFXInstance = CreateInstance(teacherStaredownSFX);
-
-
+        clayHeartbeatSFXInstance = CreateInstance(clayHeartbeatSFX);
         pauseSnapshotInstance = CreateInstance(pauseSnapshot);
     }
 
     void OnDisable()
     {
         LevelClock.onStageChange -= OnStageChange;
+        SceneManager.sceneLoaded -= OnSceneLoaded;
+        menuMusicInstance.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
         level01MusicInstance.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
+        if (clayHeartbeatSFXInstance.isValid())
+        {
+            clayHeartbeatSFXInstance.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
+            clayHeartbeatSFXInstance.release();
+            clayHeartbeatSFXInstance.clearHandle();
+        }
         if (pauseSnapshotInstance.isValid())
         {
             pauseSnapshotInstance.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
@@ -83,6 +105,10 @@ public class AudioManager : MonoBehaviour
                 playOneShot(teacherChalkWriteSFX, worldPos);
                 break;
 
+            case "menu_click":
+                playOneShot(menuClickSFX);
+                break;
+
             default:
                 return;
         }
@@ -100,9 +126,54 @@ public class AudioManager : MonoBehaviour
         return eventInstance;
     }
 
-    public void setGlobalParameter(string parameter, int value)
+    public void startEvent(string sound)
     {
-        RuntimeManager.StudioSystem.setParameterByName(parameter, value);
+        switch (sound)
+        {
+            case "heartbeat":
+                clayHeartbeatSFXInstance.start();
+                break;
+
+            case "menu_music":
+                menuMusicInstance.start();
+                break;
+
+            case "level01_music":
+                level01MusicInstance.start();
+                break;
+
+            case "teacher_staredown":
+                teacherStaredownSFXInstance.start();
+                break;
+        }
+    }
+
+    public void stopEvent(string sound)
+    {
+        switch (sound)
+        {
+            case "heartbeat":
+                clayHeartbeatSFXInstance.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
+                break;
+
+            case "menu_music":
+                menuMusicInstance.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
+                break;
+
+            case "level01_music":
+                level01MusicInstance.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
+                break;
+
+            case "teacher_staredown":
+                teacherStaredownSFXInstance.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
+                break;
+        }
+    }
+
+    public void setHeartbeatPitch(float pitch)
+    {
+        if (clayHeartbeatSFXInstance.isValid())
+            clayHeartbeatSFXInstance.setPitch(pitch);
     }
 
     public void setGlobalParameter(string parameter, float value)
@@ -124,17 +195,24 @@ public class AudioManager : MonoBehaviour
     }
 
 
-    
+    void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        if (scene.name == "MainMenu")
+            startEvent("menu_music");
+        else
+            stopEvent("menu_music");
+    }
+
     void OnStageChange(int stage)
     {
         if (stage == 1)
         {
             Debug.Log("i think the game started.. maybe just me tho");
-            level01MusicInstance.start();
+            startEvent("level01_music");
         }
         else if (stage == 4)
         {
-            teacherStaredownSFXInstance.start();
+            startEvent("teacher_staredown");
         }
 
         Debug.Log("[AudioManager] Switching to Stage " + stage);
