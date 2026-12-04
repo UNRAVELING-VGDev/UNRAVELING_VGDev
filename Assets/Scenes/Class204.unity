@@ -6512,6 +6512,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 270413014575171231, guid: f3a7c89d1f3ad495fabb54fa90bcfcbf, type: 3}
+      propertyPath: hitVfx
+      value: 
+      objectReference: {fileID: 3436153112973910005, guid: 13313bb7ac8f4cd4b802c99faa46e6bc, type: 3}
+    - target: {fileID: 270413014575171231, guid: f3a7c89d1f3ad495fabb54fa90bcfcbf, type: 3}
       propertyPath: paranoia
       value: 
       objectReference: {fileID: 1514480553}
