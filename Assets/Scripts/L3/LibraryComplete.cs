@@ -10,7 +10,7 @@ public class LibraryComplete : MonoBehaviour
     [SerializeField] private float endDistance = 1.5f;
     [Tooltip("Heartbeat speed right at the mirror (1 = normal).")]
     [SerializeField] private float maxHeartrateMultiplier = 2f;
-    [SerializeField] private string nextScene = "MainMenu";
+    [SerializeField] private string nextScene = "Credits";
 
     private static readonly int Closeness = Shader.PropertyToID("_Closeness");
 

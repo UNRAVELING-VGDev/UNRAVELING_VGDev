@@ -380,6 +380,7 @@ public class AudioManager : MonoBehaviour
             stopEvent("level02_music");
             stopEvent("level02_boss_music");
             stopEvent("level03_music");
+            stopEvent("credit_music");
             startEvent("menu_music");
         }
         else

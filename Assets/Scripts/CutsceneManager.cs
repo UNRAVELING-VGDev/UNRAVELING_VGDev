@@ -2,6 +2,7 @@ using System.IO;
 using UnityEngine;
 using UnityEngine.Video;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 // To play a cutscene, call CutsceneManager.Play(clipName, sceneAfter);
 // clipName is the file name of a VideoClip in the CutsceneManager object's Cutscenes list (in the Cutscenes scene),
@@ -17,16 +18,24 @@ public class CutsceneManager : MonoBehaviour
     private VideoPlayer videoPlayer;
     [SerializeField]
     private VideoClip[] cutscenes;
+    [SerializeField]
+    private Image skipProgressImage;
+    [SerializeField]
+    private Graphic skipPrompt;
 
     private static string cutsceneName = "";
     private static string nextScene = "MainMenu";
 
     private const float HoldToSkipSeconds = 5f;
     private const float AudioFadeSeconds = 0.5f;
+    private const float SkipPromptSeconds = 3f;
+    private const float SkipPromptFadeSeconds = 1f;
 
     private bool ending = false;
     private bool shown = false;
     private float holdTime = 0f;
+    private float shownTime;
+    private bool promptFaded = false;
     private float audioVolume = 1f;
 
     private FMOD.Sound sound;
@@ -102,6 +111,7 @@ public class CutsceneManager : MonoBehaviour
         if (!shown && videoPlayer.isPlaying && videoPlayer.frame > 0)
         {
             shown = true;
+            shownTime = Time.unscaledTime;
             ScreenFader.Release();
             if (channel.hasHandle())
             {
@@ -110,21 +120,26 @@ public class CutsceneManager : MonoBehaviour
             }
         }
 
+        if (shown && !promptFaded && skipPrompt != null && Time.unscaledTime - shownTime >= SkipPromptSeconds)
+        {
+            promptFaded = true;
+            skipPrompt.CrossFadeAlpha(0f, SkipPromptFadeSeconds, true);
+        }
+
         Keyboard kb = Keyboard.current;
-        if (kb != null && (kb.escapeKey.wasPressedThisFrame || kb.spaceKey.wasPressedThisFrame))
+        if (kb != null && kb.escapeKey.wasPressedThisFrame)
             Skip();
 
-        Mouse mouse = Mouse.current;
-        if (mouse != null && mouse.leftButton.isPressed)
-        {
+        if (kb != null && kb.spaceKey.isPressed)
             holdTime += Time.unscaledDeltaTime;
-            if (holdTime >= HoldToSkipSeconds)
-                Skip();
-        }
         else
-        {
-            holdTime = 0f;
-        }
+            holdTime = Mathf.Max(0f, holdTime - Time.unscaledDeltaTime);
+
+        if (skipProgressImage != null)
+            skipProgressImage.fillAmount = holdTime / HoldToSkipSeconds;
+
+        if (holdTime >= HoldToSkipSeconds)
+            Skip();
     }
 
     private void OnPrepared(VideoPlayer vp)

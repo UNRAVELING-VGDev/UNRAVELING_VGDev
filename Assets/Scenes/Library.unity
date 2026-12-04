@@ -11786,7 +11786,7 @@ MonoBehaviour:
   effectStartDistance: 15
   endDistance: 1.5
   maxHeartrateMultiplier: 2
-  nextScene: MainMenu
+  nextScene: Credits
 --- !u!1 &2033965322
 GameObject:
   m_ObjectHideFlags: 0

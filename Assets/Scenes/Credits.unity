@@ -3236,7 +3236,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 145f1098e66d74ce4bf530c08ee151ff, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CreditScroller
+  m_EditorClassIdentifier: Assembly-CSharp::CreditsScroller
   scrollSpeed: 80
   holdDurationToSkip: 3
   skipProgressImage: {fileID: 179388000}

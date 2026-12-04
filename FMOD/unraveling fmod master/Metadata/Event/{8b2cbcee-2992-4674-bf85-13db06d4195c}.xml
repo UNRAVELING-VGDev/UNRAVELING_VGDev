@@ -100,6 +100,9 @@
 		</relationship>
 	</object>
 	<object class="EventMixerGroup" id="{60a91a8d-5ff5-4f7a-9d80-6a292506300f}">
+		<property name="volume">
+			<value>10</value>
+		</property>
 		<property name="name">
 			<value>Audio 1</value>
 		</property>
@@ -136,10 +139,25 @@
 	<object class="MixerBusFader" id="{3fb746e5-4366-49bd-bc7f-14e9763764b2}" />
 	<object class="MixerBusEffectChain" id="{017ac5af-27a1-45c8-9398-690678dbb4f6}">
 		<relationship name="effects">
+			<destination>{c0f3d33e-4ad4-4b6b-b8df-28b795ec28d8}</destination>
 			<destination>{8b64e394-0a45-4819-b82c-b3e160edba33}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusPanner" id="{da8eeb53-0efc-4e2b-8659-c0df65292d0c}" />
 	<object class="MixerBusFader" id="{480dd627-fe9a-4bbe-bb0a-5c3d9506e990}" />
+	<object class="MultibandEqEffect" id="{c0f3d33e-4ad4-4b6b-b8df-28b795ec28d8}">
+		<property name="filterTypeA">
+			<value>5</value>
+		</property>
+		<property name="frequencyA">
+			<value>73.7762909</value>
+		</property>
+		<property name="qualityA">
+			<value>0.100000001</value>
+		</property>
+		<property name="gainA">
+			<value>-30</value>
+		</property>
+	</object>
 	<object class="MixerBusFader" id="{8b64e394-0a45-4819-b82c-b3e160edba33}" />
 </objects>
