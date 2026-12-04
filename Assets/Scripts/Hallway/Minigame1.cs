@@ -89,6 +89,8 @@ public class Minigame1 : MonoBehaviour {
             yield return ScaleTo(1f, grow, true);
             if (warningDelay > grow)
                 yield return new WaitForSeconds(warningDelay - grow);
+            AudioManager.instance.setGlobalParameter("hall monitor evolution", 0);
+            AudioManager.instance.playOneShotAttached("hall_monitor_dash", gameObject);
             yield return MoveTo(GetDashTarget());
             yield return ScaleTo(0f, vanishTime, false);
             SetVisible(false);
@@ -163,7 +165,7 @@ public class Minigame1 : MonoBehaviour {
         transform.position = new Vector3(c.x + Mathf.Cos(angle) * spawnRadius, startPos.y, c.z + Mathf.Sin(angle) * spawnRadius);
         if (player != null)
         {
-            FaceTarget(player.position);
+            FaceTarget(player.position);    
         }
         transform.localScale = baseScale * 0.01f;
         SetVisible(true);

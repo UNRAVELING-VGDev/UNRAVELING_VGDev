@@ -100,6 +100,7 @@ public class BadParticle : MonoBehaviour
         attackPoint = target.position + attackOffset;   // locked, offset to a side
         attackTime = 0f;
         attackTarget = target;
+        AudioManager.instance.playOneShotAttached("diver", gameObject);
         AttackStarted?.Invoke(this);
     }
 

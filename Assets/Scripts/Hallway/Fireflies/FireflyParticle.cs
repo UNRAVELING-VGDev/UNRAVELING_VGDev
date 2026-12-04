@@ -1,3 +1,4 @@
+using FMOD.Studio;
 using UnityEngine;
 using UnityEngine.Pool;
 
@@ -97,6 +98,7 @@ public class FireflyParticle : MonoBehaviour
 
   private IObjectPool<FireflyParticle> _pool;
   private bool _released;
+  private EventInstance _buzz;
 
   private Transform _playerTarget;
   private Transform _hallway;
@@ -141,6 +143,14 @@ public class FireflyParticle : MonoBehaviour
     _blinkPeriod = Random.Range(_minBlinkPeriod, _maxBlinkPeriod);
     _blinkPhase = Random.value;
     SetGlow(_minGlow);
+
+    _buzz = AudioManager.instance.startAttached("firefly_buzz", gameObject);
+  }
+
+  private void OnDisable()
+  {
+    _buzz.stop(STOP_MODE.ALLOWFADEOUT);
+    _buzz.release();
   }
 
   private void Awake()

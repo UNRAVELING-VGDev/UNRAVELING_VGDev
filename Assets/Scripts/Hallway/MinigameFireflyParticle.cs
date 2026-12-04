@@ -1,3 +1,4 @@
+using FMOD.Studio;
 using UnityEngine;
 
 public class MinigameFireflyParticle : MonoBehaviour
@@ -95,6 +96,8 @@ public class MinigameFireflyParticle : MonoBehaviour
     private float _blinkPeriod;
     private float _blinkPhase;
 
+    private EventInstance _buzz;
+
     public bool IsIdle => _state == FireflyState.Drift;
 
     public void init(BoxCollider bounds, Transform target, float avoidRadius, float padding)
@@ -113,6 +116,14 @@ public class MinigameFireflyParticle : MonoBehaviour
         _driftPos = RandomPoint();
         transform.position = _driftPos;
         PickTarget();
+
+        _buzz = AudioManager.instance.startAttached("firefly_buzz", gameObject);
+    }
+
+    private void OnDisable()
+    {
+        _buzz.stop(STOP_MODE.ALLOWFADEOUT);
+        _buzz.release();
     }
 
     private void Awake()

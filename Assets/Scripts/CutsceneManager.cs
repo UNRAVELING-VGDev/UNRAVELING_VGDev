@@ -1,6 +1,6 @@
+using System.IO;
 using UnityEngine;
 using UnityEngine.Video;
-using UnityEngine.SceneManagement;
 using UnityEngine.InputSystem;
 
 // To play a cutscene, call CutsceneManager.Play(clipName, sceneAfter);
@@ -9,22 +9,29 @@ using UnityEngine.InputSystem;
 // Example: CutsceneManager.Play("Intro", "Class204");
 // If no clip with that name is found, it logs a warning and goes straight to sceneAfter.
 // Transitions in and out fade through black (see ScreenFader).
+// The video plays without sound. Its audio is a separate file, StreamingAssets/Cutscenes/<clipName>.ogg,
+// streamed through FMOD and started on the video's first frame.
 public class CutsceneManager : MonoBehaviour
 {
     [SerializeField]
     private VideoPlayer videoPlayer;
     [SerializeField]
     private VideoClip[] cutscenes;
-    [SerializeField]
-    private AudioSource audioSource;
 
     private static string cutsceneName = "";
     private static string nextScene = "MainMenu";
 
+    private const float HoldToSkipSeconds = 5f;
+    private const float AudioFadeSeconds = 0.5f;
+
     private bool ending = false;
-    private VideoFMODAudio fmodAudio;
-    private float musicVolume = 1f;
     private bool shown = false;
+    private float holdTime = 0f;
+    private float audioVolume = 1f;
+
+    private FMOD.Sound sound;
+    private FMOD.Channel channel;
+    private FMOD.Studio.Bus musicBus;
 
     public static void Play(string clipName, string sceneAfter)
     {
@@ -52,15 +59,10 @@ public class CutsceneManager : MonoBehaviour
         videoPlayer.playOnAwake = false;
         videoPlayer.skipOnDrop = true;
         videoPlayer.waitForFirstFrame = true;
-
         videoPlayer.timeUpdateMode = VideoTimeUpdateMode.UnscaledGameTime;
-        // Unity's built-in audio is off in this project (FMOD does all the sound), so the video's music
-        // is handed to VideoFMODAudio, which plays it through FMOD.
-        videoPlayer.audioOutputMode = VideoAudioOutputMode.APIOnly;
-        videoPlayer.controlledAudioTrackCount = 1;
-        videoPlayer.EnableAudioTrack(0, true);
-        fmodAudio = GetComponent<VideoFMODAudio>();
-        if (fmodAudio == null) fmodAudio = gameObject.AddComponent<VideoFMODAudio>();
+        videoPlayer.audioOutputMode = VideoAudioOutputMode.None;
+
+        LoadAudio(clip.name);
 
         videoPlayer.clip = clip;
         videoPlayer.prepareCompleted += OnPrepared;
@@ -68,31 +70,66 @@ public class CutsceneManager : MonoBehaviour
         videoPlayer.Prepare();
     }
 
+    // opens the cutscene's audio as a paused FMOD stream; it starts once the video is on screen
+    private void LoadAudio(string clipName)
+    {
+        string path = Path.Combine(Application.streamingAssetsPath, "Cutscenes", clipName + ".ogg");
+        FMOD.System core = FMODUnity.RuntimeManager.CoreSystem;
+        FMOD.RESULT result = core.createSound(path, FMOD.MODE.CREATESTREAM, out sound);
+        if (result != FMOD.RESULT.OK)
+        {
+            Debug.LogWarning($"CutsceneManager: couldn't open cutscene audio '{path}' ({result}), playing without sound.");
+            return;
+        }
+        // play through bus:/Music so the music volume setting applies
+        musicBus = FMODUnity.RuntimeManager.GetBus("bus:/Music");
+        musicBus.lockChannelGroup();
+        FMODUnity.RuntimeManager.StudioSystem.flushCommands();
+        musicBus.getChannelGroup(out FMOD.ChannelGroup music);
+        core.playSound(sound, music, true, out channel);
+    }
+
     private void Update()
     {
-        // music fades out with the picture
-        if (ending && fmodAudio != null)
+        // audio fades out with the picture
+        if (ending && channel.hasHandle())
         {
-            musicVolume = Mathf.MoveTowards(musicVolume, 0f, Time.unscaledDeltaTime / 0.5f);
-            fmodAudio.SetVolume(musicVolume);
+            audioVolume = Mathf.MoveTowards(audioVolume, 0f, Time.unscaledDeltaTime / AudioFadeSeconds);
+            channel.setVolume(audioVolume);
         }
 
-        // fade in once the video is actually on screen
+        // fade in and start the audio once the video is actually on screen
         if (!shown && videoPlayer.isPlaying && videoPlayer.frame > 0)
         {
             shown = true;
             ScreenFader.Release();
+            if (channel.hasHandle())
+            {
+                channel.setPosition((uint)(videoPlayer.time * 1000), FMOD.TIMEUNIT.MS);
+                channel.setPaused(false);
+            }
         }
 
         Keyboard kb = Keyboard.current;
         if (kb != null && (kb.escapeKey.wasPressedThisFrame || kb.spaceKey.wasPressedThisFrame))
             Skip();
+
+        Mouse mouse = Mouse.current;
+        if (mouse != null && mouse.leftButton.isPressed)
+        {
+            holdTime += Time.unscaledDeltaTime;
+            if (holdTime >= HoldToSkipSeconds)
+                Skip();
+        }
+        else
+        {
+            holdTime = 0f;
+        }
     }
 
     private void OnPrepared(VideoPlayer vp)
     {
         vp.prepareCompleted -= OnPrepared;
-        if (fmodAudio != null) fmodAudio.Begin(vp);
         vp.Play();
     }
 
@@ -109,5 +146,12 @@ public class CutsceneManager : MonoBehaviour
         videoPlayer.prepareCompleted -= OnPrepared;
         // video keeps playing underneath while the screen fades out
         ScreenFader.FadeToScene(nextScene);
+    }
+
+    private void OnDestroy()
+    {
+        if (channel.hasHandle()) channel.stop();
+        if (sound.hasHandle()) sound.release();
+        if (musicBus.isValid()) musicBus.unlockChannelGroup();
     }
 }

@@ -47,9 +47,9 @@ public class LibraryPlayer : MonoBehaviour
     {
         Keyboard kb = Keyboard.current;
         Mouse mouse = Mouse.current;
-        if (kb != null && kb.escapeKey.wasPressedThisFrame) Lock(false);
-        if (mouse != null && mouse.leftButton.wasPressedThisFrame && Cursor.lockState != CursorLockMode.Locked) Lock(true);
+        // while paused the pause menu owns the cursor (Esc opens it and frees the cursor)
         if (Time.timeScale <= 0f) return;
+        if (mouse != null && mouse.leftButton.wasPressedThisFrame && Cursor.lockState != CursorLockMode.Locked) Lock(true);
 
         if (mouse != null && cameraTransform != null && Cursor.lockState == CursorLockMode.Locked)
         {

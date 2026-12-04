@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="EncodableAsset" id="{cb13a07c-4780-4648-9a08-47c08ed1a7f8}">
+		<property name="assetPath">
+			<value>direflseifal;/</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{452fed86-8660-49e0-9ce8-fd11bc600b12}</destination>
+		</relationship>
+	</object>
+</objects>

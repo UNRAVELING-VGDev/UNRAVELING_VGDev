@@ -6,6 +6,9 @@ public class ParanoiaMeter : MonoBehaviour
     public float paranoiaLevel;
     public float maxParanoia = 200f;
 
+    [Tooltip("Paranoia that drains away on its own each second. 0 = none.")]
+    [Min(0f)] public float recoveryPerSecond = 0f;
+
     public TextMeshProUGUI paranoiaText;
 
     public ParanoiaUI paranoiaUI;
@@ -49,6 +52,9 @@ public class ParanoiaMeter : MonoBehaviour
 
     void Update()
     {
+        if (recoveryPerSecond > 0f && paranoiaLevel > 0f)
+            Add(-recoveryPerSecond * Time.deltaTime);
+
         if (paranoiaText != null)
             paranoiaText.text = "Paranoia: " + paranoiaLevel.ToString("F0");
     }

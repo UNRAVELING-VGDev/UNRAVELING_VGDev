@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="ParameterPreset" id="{5c2f4c36-003b-4837-98be-a77e7a18491e}">
+		<property name="name">
+			<value>level 02 boss music end</value>
+		</property>
+		<relationship name="folder">
+			<destination>{8ed6ad23-0d0f-4c17-add2-51b9f41f25ac}</destination>
+		</relationship>
+		<relationship name="parameter">
+			<destination>{7ef5c57f-beca-4da7-b550-904b2626bcbb}</destination>
+		</relationship>
+	</object>
+	<object class="GameParameter" id="{7ef5c57f-beca-4da7-b550-904b2626bcbb}">
+		<property name="parameterType">
+			<value>1</value>
+		</property>
+		<property name="maximum">
+			<value>2</value>
+		</property>
+		<property name="isGlobal">
+			<value>true</value>
+		</property>
+		<property name="initialValue">
+			<value>0</value>
+		</property>
+		<property name="isExposedRecursively">
+			<value>false</value>
+		</property>
+	</object>
+</objects>

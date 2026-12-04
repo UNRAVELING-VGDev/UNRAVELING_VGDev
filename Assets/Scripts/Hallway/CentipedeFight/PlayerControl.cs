@@ -87,7 +87,7 @@ public class PlayerControl : MonoBehaviour
 
     void Look()
     {
-        if (Mouse.current == null || cameraTransform == null) return;
+        if (Mouse.current == null || cameraTransform == null || Time.timeScale <= 0f) return;
 
         Vector2 delta = Mouse.current.delta.ReadValue() * mouseSensitivity;
 

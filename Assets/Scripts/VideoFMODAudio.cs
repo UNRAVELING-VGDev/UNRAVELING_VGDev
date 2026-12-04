@@ -7,6 +7,15 @@ using UnityEngine.Experimental.Audio;
 using UnityEngine.Experimental.Video;
 using UnityEngine.Video;
 
+
+// THIS IS NOT USED ANYMORE
+// THIS IS NOT USED ANYMORE
+// THIS IS NOT USED ANYMORE
+// THIS IS NOT USED ANYMORE
+// THIS IS NOT USED ANYMORE
+// THIS IS NOT USED ANYMORE
+
+
 // Plays a VideoPlayer's sound through FMOD.
 // This project turns Unity's own audio off (Project Settings > Audio > Disable Unity Audio, because FMOD does the sound),
 // so a VideoPlayer sending audio to an AudioSource is silent. This takes the video's audio samples and streams

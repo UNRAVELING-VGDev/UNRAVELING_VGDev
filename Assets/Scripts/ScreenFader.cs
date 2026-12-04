@@ -23,7 +23,7 @@ public class ScreenFader : MonoBehaviour
 
     public static bool IsFading => instance != null && instance.busy;
 
-    public static void FadeToScene(string sceneName, bool hold = false)
+    public static void FadeToScene(string sceneName, bool hold = false, float blackTime = 0f)
     {
         ScreenFader f = GetOrCreate();
         if (f.busy)
@@ -33,7 +33,7 @@ public class ScreenFader : MonoBehaviour
             f.pendingHold = hold;
             return;
         }
-        f.StartCoroutine(f.Run(sceneName, hold));
+        f.StartCoroutine(f.Run(sceneName, hold, blackTime));
     }
 
     public static void Release()
@@ -71,12 +71,13 @@ public class ScreenFader : MonoBehaviour
         return instance;
     }
 
-    private IEnumerator Run(string sceneName, bool hold)
+    private IEnumerator Run(string sceneName, bool hold, float blackTime)
     {
         busy = true;
         group.blocksRaycasts = true; // block clicks during the transition
 
         yield return FadeTo(1f, false);
+        yield return new WaitForSecondsRealtime(blackTime);
 
         while (true)
         {
