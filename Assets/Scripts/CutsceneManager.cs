@@ -24,6 +24,8 @@ public class CutsceneManager : MonoBehaviour
     private const float HoldToSkipSeconds = 5f;
 
     private bool ending = false;
+    private VideoFMODAudio fmodAudio;
+    private float musicVolume = 1f;
     private bool shown = false;
     private float holdTime = 0f;
 
@@ -55,10 +57,13 @@ public class CutsceneManager : MonoBehaviour
         videoPlayer.waitForFirstFrame = true;
 
         videoPlayer.timeUpdateMode = VideoTimeUpdateMode.UnscaledGameTime;
-        videoPlayer.audioOutputMode = VideoAudioOutputMode.AudioSource;
+        // Unity's built-in audio is off in this project (FMOD does all the sound), so the video's music
+        // is handed to VideoFMODAudio, which plays it through FMOD.
+        videoPlayer.audioOutputMode = VideoAudioOutputMode.APIOnly;
         videoPlayer.controlledAudioTrackCount = 1;
         videoPlayer.EnableAudioTrack(0, true);
-        videoPlayer.SetTargetAudioSource(0, audioSource);
+        fmodAudio = GetComponent<VideoFMODAudio>();
+        if (fmodAudio == null) fmodAudio = gameObject.AddComponent<VideoFMODAudio>();
 
         videoPlayer.clip = clip;
         videoPlayer.prepareCompleted += OnPrepared;
@@ -68,6 +73,13 @@ public class CutsceneManager : MonoBehaviour
 
     private void Update()
     {
+        // music fades out with the picture
+        if (ending && fmodAudio != null)
+        {
+            musicVolume = Mathf.MoveTowards(musicVolume, 0f, Time.unscaledDeltaTime / 0.5f);
+            fmodAudio.SetVolume(musicVolume);
+        }
+
         // fade in once the video is actually on screen
         if (!shown && videoPlayer.isPlaying && videoPlayer.frame > 0)
         {
@@ -95,6 +107,7 @@ public class CutsceneManager : MonoBehaviour
     private void OnPrepared(VideoPlayer vp)
     {
         vp.prepareCompleted -= OnPrepared;
+        if (fmodAudio != null) fmodAudio.Begin(vp);
         vp.Play();
     }
 

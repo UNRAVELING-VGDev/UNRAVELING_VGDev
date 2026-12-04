@@ -22,6 +22,12 @@ public class MenuButtons : MonoBehaviour
     CutsceneManager.Play("L1_to_L2", "HallwayP1");
   }
 
+  // no cutscene between L2 and L3 yet, so this just fades into the library
+  public void PlayLevel3()
+  {
+    ScreenFader.FadeToScene("Library");
+  }
+
   public void ShowPanel(GameObject panel)
   {
     currentPanel.SetActive(false);

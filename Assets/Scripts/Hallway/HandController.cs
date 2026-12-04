@@ -21,6 +21,9 @@ public class HandController : MonoBehaviour
     float cooldown;
     Quaternion restRotation;
 
+    // fired every time the hand swats (HandAnimation plays the swat animation)
+    public event System.Action Swatted;
+
     void Start()
     {
         Cursor.lockState = CursorLockMode.None;
@@ -47,6 +50,7 @@ public class HandController : MonoBehaviour
             Debug.Log("MOUSE CLICKED");
             cooldown = swatCooldown;
             Swat();
+            Swatted?.Invoke();
         }
     }
 

@@ -17,6 +17,12 @@ public class LightBeamAdjustment : MonoBehaviour
     [Min(0.01f)] public float damageInterval = 0.1f;
     [Range(0, 1)] public int maxReflections = 1;
 
+    [Header("Beam Glow")]
+    [Tooltip("Point lights along each beam segment and where it hits, so the beam lights up the room like the fireflies do.")]
+    public Color glowColor = new Color(1f, 0.78f, 0.35f);
+    [Min(0f)] public float glowIntensity = 6f;
+    [Min(0f)] public float glowRange = 5f;
+
     struct BeamTarget
     {
         public CentipedeBoss boss;
@@ -34,6 +40,7 @@ public class LightBeamAdjustment : MonoBehaviour
     bool _isFiring;
 
     public event System.Action BeamFired;
+    public bool IsFiring => _isFiring;
 
     void Start()
     {
@@ -191,7 +198,11 @@ public class LightBeamAdjustment : MonoBehaviour
                 Destroy(visualCollider);
             }
             visual.layer = 2;
-            visual.GetComponent<MeshRenderer>().sharedMaterial = beamMaterial;
+            MeshRenderer visualRenderer = visual.GetComponent<MeshRenderer>();
+            visualRenderer.sharedMaterial = beamMaterial;
+            visualRenderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            AddGlowLight(visual.transform, "BeamGlow");
+            AddGlowLight(visual.transform, "HitGlow");
             _beams.Add(visual);
         }
 
@@ -199,7 +210,32 @@ public class LightBeamAdjustment : MonoBehaviour
         beam.transform.position = origin + direction * (length * 0.5f);
         beam.transform.up = direction;
         beam.transform.localScale = new Vector3(beamThickness, length * 0.5f, beamThickness);
+        PlaceGlow(beam.transform, 0, origin + direction * (length * 0.5f), glowRange + length * 0.5f);
+        PlaceGlow(beam.transform, 1, origin + direction * length, glowRange);
         beam.SetActive(true);
+    }
+
+    void AddGlowLight(Transform beam, string lightName)
+    {
+        GameObject go = new GameObject(lightName);
+        go.transform.SetParent(beam, false);
+        Light glow = go.AddComponent<Light>();
+        glow.type = LightType.Point;
+        glow.shadows = LightShadows.None;
+    }
+
+    void PlaceGlow(Transform beam, int child, Vector3 position, float range)
+    {
+        if (beam.childCount <= child)
+            return;
+        Transform t = beam.GetChild(child);
+        t.position = position;
+        Light glow = t.GetComponent<Light>();
+        glow.color = glowColor;
+        glow.range = range;
+        // a little shimmer so it reads as living light
+        glow.intensity = glowIntensity * (0.85f + 0.15f * Mathf.PerlinNoise(Time.time * 6f, child * 3.1f));
+        glow.enabled = glowIntensity > 0f;
     }
 
     void HideBeamsFrom(int index)

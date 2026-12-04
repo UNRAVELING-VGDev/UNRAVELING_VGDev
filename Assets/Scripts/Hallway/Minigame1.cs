@@ -14,6 +14,14 @@ public class Minigame1 : MonoBehaviour {
     [SerializeField] float spawnRadius = 8f;
     [SerializeField] Transform player;
 
+    [Header("Smoothing")]
+    [Tooltip("Seconds it takes to grow in after appearing (part of the warning delay).")]
+    [SerializeField] float appearTime = 0.6f;
+    [Tooltip("Seconds it takes to shrink away after a dash.")]
+    [SerializeField] float vanishTime = 0.35f;
+    [Tooltip("Dashes stop this far inside the spawn circle so it never flies into the walls.")]
+    [SerializeField] float wallMargin = 1f;
+
     [Header("Finish")]
     [SerializeField] int dashesToFinish = 8;              
     [SerializeField] string returnScene = "HallwayP1";  
@@ -28,6 +36,7 @@ public class Minigame1 : MonoBehaviour {
     private bool visible = true;
     private int dashCount = 0;
     private Renderer[] renderers;
+    private Vector3 baseScale;
     protected bool hasHit = false;
 
     public int DashCount => dashCount;
@@ -36,6 +45,7 @@ public class Minigame1 : MonoBehaviour {
     void Start() {
         startPos = transform.position;
         startRot = transform.rotation;
+        baseScale = transform.localScale;
         endPos = startPos + Vector3.back * dashDistance;
         if (player == null) {
             Debug.LogWarning("Minigame1: no player assigned!", this);
@@ -75,9 +85,13 @@ public class Minigame1 : MonoBehaviour {
     IEnumerator DashLoop() {
         while (true) {
             Teleport();
-            yield return new WaitForSeconds(warningDelay);
+            float grow = Mathf.Min(appearTime, warningDelay);
+            yield return ScaleTo(1f, grow, true);
+            if (warningDelay > grow)
+                yield return new WaitForSeconds(warningDelay - grow);
             AudioManager.instance.playOneShotAttached("hall_monitor_dash", gameObject);
             yield return MoveTo(GetDashTarget());
+            yield return ScaleTo(0f, vanishTime, false);
             SetVisible(false);
 
             dashCount++;
@@ -100,6 +114,7 @@ public class Minigame1 : MonoBehaviour {
         StopAllCoroutines();
         transform.position = startPos;
         transform.rotation = startRot;
+        transform.localScale = baseScale;
         SetVisible(false);
         Debug.Log($"minigame over after {dashCount} dashes");
         StartCoroutine(ReturnToHallway());
@@ -110,12 +125,35 @@ public class Minigame1 : MonoBehaviour {
         SceneManager.LoadScene(returnScene);
     }
 
+    // eases in and out of the dash instead of starting and stopping at full speed
     protected virtual IEnumerator MoveTo(Vector3 target) {
         hasHit = false;
-        while (transform.position != target) {
-            transform.position = Vector3.MoveTowards(transform.position, target, speed * Time.deltaTime);
+        Vector3 from = transform.position;
+        float duration = Vector3.Distance(from, target) / Mathf.Max(0.01f, speed) * 1.3f;
+        float t = 0f;
+        while (t < 1f && duration > 0f) {
+            t = Mathf.Min(1f, t + Time.deltaTime / duration);
+            float eased = t * t * (3f - 2f * t);
+            transform.position = Vector3.LerpUnclamped(from, target, eased);
             yield return null;
         }
+        transform.position = target;
+    }
+
+    // grows in from nothing (or shrinks away) so the monitor doesn't pop in and out
+    IEnumerator ScaleTo(float amount, float time, bool facePlayer) {
+        Vector3 from = transform.localScale;
+        Vector3 to = baseScale * amount;
+        float t = 0f;
+        while (t < 1f && time > 0f) {
+            t = Mathf.Min(1f, t + Time.deltaTime / time);
+            float eased = amount > 0f ? 1f - (1f - t) * (1f - t) : t * t;
+            transform.localScale = Vector3.LerpUnclamped(from, to, eased);
+            if (facePlayer && player != null)
+                FaceTarget(player.position);
+            yield return null;
+        }
+        transform.localScale = to;
     }
 
     protected virtual void Teleport()
@@ -128,6 +166,7 @@ public class Minigame1 : MonoBehaviour {
         {
             FaceTarget(player.position);    
         }
+        transform.localScale = baseScale * 0.01f;
         SetVisible(true);
     }
 
@@ -159,7 +198,14 @@ public class Minigame1 : MonoBehaviour {
         Vector3 p = player.position;
         Vector3 flat = new Vector3(p.x, transform.position.y, p.z);
         Vector3 dir = (flat - transform.position).normalized;
-        return flat + dir * overshoot;
+        Vector3 target = flat + dir * overshoot;
+        // keep the dash inside the spawn circle so it never ends inside a wall
+        Vector3 c = center != null ? center.position : startPos;
+        Vector3 offset = new Vector3(target.x - c.x, 0f, target.z - c.z);
+        float maxRadius = Mathf.Max(1f, spawnRadius - wallMargin);
+        if (offset.magnitude > maxRadius)
+            target = new Vector3(c.x, target.y, c.z) + offset.normalized * maxRadius;
+        return target;
     }
 
     //not in use currently

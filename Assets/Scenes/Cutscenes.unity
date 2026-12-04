@@ -464,8 +464,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CutsceneManager
   videoPlayer: {fileID: 2109612122}
   cutscenes:
-  - {fileID: 32900000, guid: 59a1a3e532bd447fc83f7043b2120662, type: 3}
-  - {fileID: 32900000, guid: e962a2960789e480e85a9edfe37dc392, type: 3}
+  - {fileID: 32900000, guid: 3e24820acc64b4559af1504886aaf904, type: 3}
+  - {fileID: 32900000, guid: 97dc9b95884ca418e9d45c5d1cdd2dbd, type: 3}
   audioSource: {fileID: 2109612121}
 --- !u!4 &699811274
 Transform:

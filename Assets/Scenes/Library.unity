@@ -10452,7 +10452,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1854938699}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -10527,15 +10527,16 @@ MonoBehaviour:
   m_GameObject: {fileID: 1854938699}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8d85ce1aae3a9aa4f8a7959d68373504, type: 3}
+  m_Script: {fileID: 11500000, guid: 120e9f0c3e9ea4010b32e2aa370bb816, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::LibraryPlayerController
-  moveSpeed: 5
-  sprintSpeed: 8.5
-  gravity: -19.62
-  cameraTransform: {fileID: 340629559}
-  mouseSensitivity: 2.5
-  maxLookAngle: 85
+  m_EditorClassIdentifier: Assembly-CSharp::LibraryPlayer
+  cameraTransform: {fileID: 0}
+  walkSpeed: 3.5
+  runSpeed: 6
+  acceleration: 12
+  gravity: 20
+  mouseSensitivity: 0.1
+  pitchLimit: 85
 --- !u!1001 &1857953807
 PrefabInstance:
   m_ObjectHideFlags: 0
