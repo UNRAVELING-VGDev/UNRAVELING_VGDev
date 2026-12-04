@@ -135,3 +135,10 @@ MonoBehaviour:
       Data3: 931667359
       Data4: 197469349
     Path: event:/Music/Level 02/Music part 2
+  hallMonitorDash:
+    Guid:
+      Data1: 203672171
+      Data2: 1178814763
+      Data3: -6989909
+      Data4: 1958088749
+    Path: event:/SFX/Level 02/hallmonitor rush

@@ -76,6 +76,7 @@ public class Minigame1 : MonoBehaviour {
         while (true) {
             Teleport();
             yield return new WaitForSeconds(warningDelay);
+            AudioManager.instance.playOneShotAttached("hall_monitor_dash", gameObject);
             yield return MoveTo(GetDashTarget());
             SetVisible(false);
 

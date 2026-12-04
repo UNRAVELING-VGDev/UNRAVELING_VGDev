@@ -33,6 +33,8 @@ public class AudioManager : MonoBehaviour
     [SerializeField] private EventReference level02Music;
     [SerializeField] private EventReference level02BossMusic;
 
+    [SerializeField] private EventReference hallMonitorDash;
+
 
     private EventInstance menuMusicInstance;
     private EventInstance level01MusicInstance;
@@ -126,6 +128,10 @@ public class AudioManager : MonoBehaviour
                 playOneShot(menuClickSFX);
                 break;
 
+            case "hall_monitor_dash":
+                playOneShot(hallMonitorDash);
+                break;
+
             default:
                 return;
         }
@@ -141,6 +147,10 @@ public class AudioManager : MonoBehaviour
 
             case "weaver":
                 RuntimeManager.PlayOneShotAttached(weaverSFX, target);
+                break;
+
+            case "hall_monitor_dash":
+                RuntimeManager.PlayOneShotAttached(hallMonitorDash, target);
                 break;
         }
     }
