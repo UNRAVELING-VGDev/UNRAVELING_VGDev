@@ -89,6 +89,7 @@ public class Minigame1 : MonoBehaviour {
             yield return ScaleTo(1f, grow, true);
             if (warningDelay > grow)
                 yield return new WaitForSeconds(warningDelay - grow);
+            AudioManager.instance.setGlobalParameter("hall monitor evolution", 0);
             AudioManager.instance.playOneShotAttached("hall_monitor_dash", gameObject);
             yield return MoveTo(GetDashTarget());
             yield return ScaleTo(0f, vanishTime, false);
