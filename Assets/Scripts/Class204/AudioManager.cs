@@ -36,6 +36,8 @@ public class AudioManager : MonoBehaviour
 
     private EventInstance menuMusicInstance;
     private EventInstance level01MusicInstance;
+    private EventInstance level02MusicInstance;
+    private EventInstance level02BossMusicInstance;
     private EventInstance teacherStaredownSFXInstance;
     private EventInstance clayHeartbeatSFXInstance;
 
@@ -70,6 +72,8 @@ public class AudioManager : MonoBehaviour
         menuMusicInstance = CreateInstance(menuMusic);
         level01MusicInstance = CreateInstance(level01Music);
         level01MusicInstance.setCallback(level01MusicCallback, EVENT_CALLBACK_TYPE.TIMELINE_MARKER);
+        level02MusicInstance = CreateInstance(level02Music);
+        level02BossMusicInstance = CreateInstance(level02BossMusic);
 
 
         teacherStaredownSFXInstance = CreateInstance(teacherStaredownSFX);
@@ -84,6 +88,8 @@ public class AudioManager : MonoBehaviour
         LoseState.onGameOver -= OnGameOver;
         menuMusicInstance.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
         level01MusicInstance.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
+        level02MusicInstance.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
+        level02BossMusicInstance.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
         if (clayHeartbeatSFXInstance.isValid())
         {
             clayHeartbeatSFXInstance.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
@@ -164,10 +170,21 @@ public class AudioManager : MonoBehaviour
                 break;
 
             case "level01_music":
+                setGlobalParameter("Level 01 Music End", 0);
                 level01MusicInstance.start();
                 break;
 
+            case "level02_music":
+                level02MusicInstance.start();
+                break;
+
+            case "level02_boss_music":
+                setGlobalParameter("level 02 boss music end", 0);
+                level02BossMusicInstance.start();
+                break;
+
             case "teacher_staredown":
+                setGlobalParameter("Teacher Stare End", 0);
                 teacherStaredownSFXInstance.start();
                 break;
         }
@@ -189,6 +206,14 @@ public class AudioManager : MonoBehaviour
                 level01MusicInstance.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
                 break;
 
+            case "level02_music":
+                level02MusicInstance.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
+                break;
+
+            case "level02_boss_music":
+                level02BossMusicInstance.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
+                break;
+
             case "teacher_staredown":
                 teacherStaredownSFXInstance.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
                 break;
@@ -208,15 +233,27 @@ public class AudioManager : MonoBehaviour
 
     public bool isEventPlaying(string sound)
     {
+        EventInstance eventInstance;
         switch (sound)
         {
             case "level01_music":
-                level01MusicInstance.getPlaybackState(out PLAYBACK_STATE state);
-                return state != PLAYBACK_STATE.STOPPED;
+                eventInstance = level01MusicInstance;
+                break;
+
+            case "level02_music":
+                eventInstance = level02MusicInstance;
+                break;
+
+            case "level02_boss_music":
+                eventInstance = level02BossMusicInstance;
+                break;
 
             default:
                 return false;
         }
+
+        eventInstance.getPlaybackState(out PLAYBACK_STATE state);
+        return state != PLAYBACK_STATE.STOPPED;
     }
 
     [AOT.MonoPInvokeCallback(typeof(EVENT_CALLBACK))]
@@ -253,9 +290,27 @@ public class AudioManager : MonoBehaviour
     void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
         if (scene.name == "MainMenu")
+        {
+            stopEvent("level01_music");
+            stopEvent("teacher_staredown");
+            stopEvent("level02_music");
+            stopEvent("level02_boss_music");
             startEvent("menu_music");
+        }
         else
+        {
             stopEvent("menu_music");
+        }
+
+        if (scene.name == "HallwayP1" && !isEventPlaying("level02_music"))
+        {
+            startEvent("level02_music");
+        }
+        else if (scene.name == "HallwayP2" && !isEventPlaying("level02_boss_music"))
+        {
+            stopEvent("level02_music");
+            startEvent("level02_boss_music");
+        }
     }
 
     void OnStageChange(int stage)

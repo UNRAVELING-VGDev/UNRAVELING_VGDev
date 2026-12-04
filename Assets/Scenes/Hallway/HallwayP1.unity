@@ -3567,6 +3567,10 @@ PrefabInstance:
       value: event:/SFX/Level 01/Weaver
       objectReference: {fileID: 0}
     - target: {fileID: 3991148071352381632, guid: 6e45c7dddfeed5d4f8b9babb5b24632d, type: 3}
+      propertyPath: level02Music.Path
+      value: event:/Music/Level 02/Music part 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3991148071352381632, guid: 6e45c7dddfeed5d4f8b9babb5b24632d, type: 3}
       propertyPath: diverSFX.Guid.Data1
       value: 211218919
       objectReference: {fileID: 0}
@@ -3613,6 +3617,42 @@ PrefabInstance:
     - target: {fileID: 3991148071352381632, guid: 6e45c7dddfeed5d4f8b9babb5b24632d, type: 3}
       propertyPath: weaverSFX.Guid.Data4
       value: -1893732907
+      objectReference: {fileID: 0}
+    - target: {fileID: 3991148071352381632, guid: 6e45c7dddfeed5d4f8b9babb5b24632d, type: 3}
+      propertyPath: level02BossMusic.Path
+      value: event:/Music/Level 02/Music part 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3991148071352381632, guid: 6e45c7dddfeed5d4f8b9babb5b24632d, type: 3}
+      propertyPath: level02Music.Guid.Data1
+      value: -369017538
+      objectReference: {fileID: 0}
+    - target: {fileID: 3991148071352381632, guid: 6e45c7dddfeed5d4f8b9babb5b24632d, type: 3}
+      propertyPath: level02Music.Guid.Data2
+      value: 1137422088
+      objectReference: {fileID: 0}
+    - target: {fileID: 3991148071352381632, guid: 6e45c7dddfeed5d4f8b9babb5b24632d, type: 3}
+      propertyPath: level02Music.Guid.Data3
+      value: 139117474
+      objectReference: {fileID: 0}
+    - target: {fileID: 3991148071352381632, guid: 6e45c7dddfeed5d4f8b9babb5b24632d, type: 3}
+      propertyPath: level02Music.Guid.Data4
+      value: -1302797736
+      objectReference: {fileID: 0}
+    - target: {fileID: 3991148071352381632, guid: 6e45c7dddfeed5d4f8b9babb5b24632d, type: 3}
+      propertyPath: level02BossMusic.Guid.Data1
+      value: -1198790519
+      objectReference: {fileID: 0}
+    - target: {fileID: 3991148071352381632, guid: 6e45c7dddfeed5d4f8b9babb5b24632d, type: 3}
+      propertyPath: level02BossMusic.Guid.Data2
+      value: 1104461682
+      objectReference: {fileID: 0}
+    - target: {fileID: 3991148071352381632, guid: 6e45c7dddfeed5d4f8b9babb5b24632d, type: 3}
+      propertyPath: level02BossMusic.Guid.Data3
+      value: 931667359
+      objectReference: {fileID: 0}
+    - target: {fileID: 3991148071352381632, guid: 6e45c7dddfeed5d4f8b9babb5b24632d, type: 3}
+      propertyPath: level02BossMusic.Guid.Data4
+      value: 197469349
       objectReference: {fileID: 0}
     - target: {fileID: 5728617908785077519, guid: 6e45c7dddfeed5d4f8b9babb5b24632d, type: 3}
       propertyPath: m_Name

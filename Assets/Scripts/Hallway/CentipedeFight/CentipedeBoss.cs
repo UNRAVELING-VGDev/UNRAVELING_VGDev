@@ -220,7 +220,8 @@ public class CentipedeBoss : MonoBehaviour
         {
             gameObject.SetActive(false);
             Destroy(gameObject);
-            ScreenFader.FadeToScene(_nextScene);
+            AudioManager.instance.setGlobalParameter("level 02 boss music end", 1);
+            ScreenFader.FadeToScene(_nextScene, blackTime: 1.5f);
         }
     }
 }
