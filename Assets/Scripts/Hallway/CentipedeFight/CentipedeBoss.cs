@@ -6,6 +6,9 @@ using Random=UnityEngine.Random;
 
 public class CentipedeBoss : MonoBehaviour
 {
+    [Header("Level End")]
+    [SerializeField] string _nextScene = "Library";
+
     [Header("Probability")]
     [SerializeField] float _pullbackProbability = 1f;
     [SerializeField] float _whipProbability = 1f;
@@ -217,6 +220,7 @@ public class CentipedeBoss : MonoBehaviour
         {
             gameObject.SetActive(false);
             Destroy(gameObject);
+            ScreenFader.FadeToScene(_nextScene);
         }
     }
 }

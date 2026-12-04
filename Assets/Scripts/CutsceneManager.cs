@@ -1,9 +1,14 @@
 using UnityEngine;
 using UnityEngine.Video;
 using UnityEngine.SceneManagement;
+using UnityEngine.InputSystem;
 
-// to call a cutscene use CutsceneManager.Play(index, scene); where index is the index int of clip in CutsceneManager object's cutscenes and where scene is a string of the scene to go after the cutscene ends
-// Example: CutsceneManager.Play(0, "Class204");
+// To play a cutscene, call CutsceneManager.Play(clipName, sceneAfter);
+// clipName is the file name of a VideoClip in the CutsceneManager object's Cutscenes list (in the Cutscenes scene),
+// sceneAfter is the scene to load when the cutscene ends or is skipped.
+// Example: CutsceneManager.Play("Intro", "Class204");
+// If no clip with that name is found, it logs a warning and goes straight to sceneAfter.
+// Transitions in and out fade through black (see ScreenFader).
 public class CutsceneManager : MonoBehaviour
 {
     [SerializeField]
@@ -12,32 +17,64 @@ public class CutsceneManager : MonoBehaviour
     private VideoClip[] cutscenes;
     [SerializeField]
     private AudioSource audioSource;
-    private static int cutsceneIndex = 0;
+
+    private static string cutsceneName = "";
     private static string nextScene = "MainMenu";
 
-    public static void Play(int index, string sceneAfter)
+    private bool ending = false;
+    private bool shown = false;
+
+    public static void Play(string clipName, string sceneAfter)
     {
-        cutsceneIndex = index;
+        cutsceneName = clipName;
         nextScene = sceneAfter;
-        SceneManager.LoadScene("Cutscenes");
+        // hold: stay black until the video's first frame is showing
+        ScreenFader.FadeToScene("Cutscenes", hold: true);
     }
 
     private void Start()
     {
+        // previous scene may have paused the game or locked the cursor
+        Time.timeScale = 1f;
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+
+        VideoClip clip = System.Array.Find(cutscenes, c => c != null && c.name == cutsceneName);
+        if (clip == null)
+        {
+            Debug.LogWarning($"CutsceneManager: no cutscene named '{cutsceneName}' in the Cutscenes list, skipping to '{nextScene}'.");
+            EndCutscene();
+            return;
+        }
+
         videoPlayer.playOnAwake = false;
         videoPlayer.skipOnDrop = true;
         videoPlayer.waitForFirstFrame = true;
 
-        videoPlayer.timeUpdateMode = VideoTimeUpdateMode.GameTime;
+        videoPlayer.timeUpdateMode = VideoTimeUpdateMode.UnscaledGameTime;
         videoPlayer.audioOutputMode = VideoAudioOutputMode.AudioSource;
         videoPlayer.controlledAudioTrackCount = 1;
         videoPlayer.EnableAudioTrack(0, true);
         videoPlayer.SetTargetAudioSource(0, audioSource);
 
-        videoPlayer.clip = cutscenes[cutsceneIndex];
+        videoPlayer.clip = clip;
         videoPlayer.prepareCompleted += OnPrepared;
         videoPlayer.loopPointReached += OnVideoFinished;
         videoPlayer.Prepare();
+    }
+
+    private void Update()
+    {
+        // fade in once the video is actually on screen
+        if (!shown && videoPlayer.isPlaying && videoPlayer.frame > 0)
+        {
+            shown = true;
+            ScreenFader.Release();
+        }
+
+        Keyboard kb = Keyboard.current;
+        if (kb != null && (kb.escapeKey.wasPressedThisFrame || kb.spaceKey.wasPressedThisFrame))
+            Skip();
     }
 
     private void OnPrepared(VideoPlayer vp)
@@ -52,8 +89,12 @@ public class CutsceneManager : MonoBehaviour
 
     private void EndCutscene()
     {
+        if (ending) return;
+        ending = true;
+
         videoPlayer.loopPointReached -= OnVideoFinished;
         videoPlayer.prepareCompleted -= OnPrepared;
-        SceneManager.LoadScene(nextScene);
+        // video keeps playing underneath while the screen fades out
+        ScreenFader.FadeToScene(nextScene);
     }
 }

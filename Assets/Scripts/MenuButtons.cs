@@ -14,12 +14,12 @@ public class MenuButtons : MonoBehaviour
 
   public void PlayLevel1()
   {
-    SceneManager.LoadScene("Class204");
+    CutsceneManager.Play("Intro", "Class204");
   }
 
   public void PlayLevel2()
   {
-    SceneManager.LoadScene("HallwayP1");
+    CutsceneManager.Play("L1_to_L2", "HallwayP1");
   }
 
   public void ShowPanel(GameObject panel)
