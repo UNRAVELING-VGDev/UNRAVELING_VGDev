@@ -41,6 +41,6 @@ public class LevelComplete : MonoBehaviour
         ParanoiaVFXFeature.SetTension(0f);
         Time.timeScale = 1f;
 
-        SceneManager.LoadScene(nextScene);
+        CutsceneManager.Play("L1_to_L2", nextScene);
     }
 }
