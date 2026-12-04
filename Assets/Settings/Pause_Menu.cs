@@ -5,7 +5,16 @@ public class Pause_Menu : MonoBehaviour
     public GameObject Container;
     public static bool PauseActive = false;
 
-    // Update is called once per frame
+    // the scene's own cursor setup, put back on resume
+    private CursorLockMode cursorLockBeforePause;
+    private bool cursorVisibleBeforePause;
+
+    void Awake()
+    {
+        Container.SetActive(false);
+        PauseActive = false;
+    }
+
     void Update()
     {
         if (Input.GetKeyDown(KeyCode.Escape) || Input.GetKeyDown(KeyCode.P))
@@ -22,21 +31,34 @@ public class Pause_Menu : MonoBehaviour
 
     public void MainMenuButton()
     {
-        Time.timeScale = 1;
+        SetPaused(false);
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
-        PauseActive = false;
+        MinigameManager.ResetProgress();
         UnityEngine.SceneManagement.SceneManager.LoadScene("MainMenu");
     }
 
     /* If setting to paused: set the time scale to 0, show/unlock the cursor, and toggle the audio.
-       If setting to unpaused: set the time scale to 1, hide/lock the cursor, and toggle the audio. */
+       If setting to unpaused: set the time scale to 1, put the cursor back how the scene had it, and toggle the audio. */
     public void SetPaused(bool isPaused)
     {
+        if (isPaused == PauseActive) return;
+
+        if (isPaused)
+        {
+            cursorLockBeforePause = Cursor.lockState;
+            cursorVisibleBeforePause = Cursor.visible;
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+        }
+        else
+        {
+            Cursor.lockState = cursorLockBeforePause;
+            Cursor.visible = cursorVisibleBeforePause;
+        }
+
         Container.SetActive(isPaused);
         Time.timeScale = isPaused ? 0 : 1;
-        Cursor.lockState = isPaused ? CursorLockMode.None : CursorLockMode.Locked;
-        Cursor.visible = isPaused;
         PauseActive = isPaused;
         AudioManager.instance.togglePause();
     }

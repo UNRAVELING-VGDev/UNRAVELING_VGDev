@@ -141,6 +141,10 @@ MonoBehaviour:
   attackOffsetRange: 0.3
   paranoia: {fileID: 0}
   paranoiaIncrease: 20
+  hitVfx: {fileID: 3436153112973910005, guid: 13313bb7ac8f4cd4b802c99faa46e6bc, type: 3}
+  hitVfxDistance: 0.6
+  hitVfxLifetime: 2
+  tintHitVfx: 1
   cancelWhenTeacherTurns: 1
 --- !u!114 &2058832931189261090
 MonoBehaviour:

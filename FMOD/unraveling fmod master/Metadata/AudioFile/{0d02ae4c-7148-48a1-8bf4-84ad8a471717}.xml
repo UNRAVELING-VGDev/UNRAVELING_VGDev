@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="AudioFile" id="{0d02ae4c-7148-48a1-8bf4-84ad8a471717}">
+		<property name="assetPath">
+			<value>unraveled title trask.mp3</value>
+		</property>
+		<property name="isStreaming">
+			<value>true</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>44.0999985</value>
+		</property>
+		<property name="channelCount">
+			<value>2</value>
+		</property>
+		<property name="length">
+			<value>135.18367346938774</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{452fed86-8660-49e0-9ce8-fd11bc600b12}</destination>
+		</relationship>
+	</object>
+</objects>

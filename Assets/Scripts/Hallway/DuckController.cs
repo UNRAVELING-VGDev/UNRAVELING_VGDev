@@ -39,6 +39,7 @@ public class DuckController : MonoBehaviour
 
     public float PitchOffset => _duckPitch * _duckAmount;
     public float HeightOffset => -_duckHeight * _duckAmount;
+    public bool IsDucking => _phase == DuckPhase.Ducking;
 
     public event System.Action DuckCompleted;
 

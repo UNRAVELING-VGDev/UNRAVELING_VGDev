@@ -52,6 +52,11 @@ public class FireflyManager : MonoBehaviour
   private float _spawnTimer;
   protected ObjectPool<FireflyParticle> _pool;
 
+  // fires every time a firefly is launched (the hall monitor plays its summon animation on this)
+  public event System.Action Spawned;
+
+  protected void NotifySpawned() => Spawned?.Invoke();
+
   private void Awake()
   {
     _pool = new ObjectPool<FireflyParticle>(
@@ -98,6 +103,7 @@ public class FireflyManager : MonoBehaviour
     FireflyParticle f = _pool.Get();
     f.transform.SetPositionAndRotation(_spawnPoint.position, Quaternion.identity);
     f.init(lane, _playerTarget, _hallway);
+    NotifySpawned();
   }
 
   protected Vector2 PickLane()

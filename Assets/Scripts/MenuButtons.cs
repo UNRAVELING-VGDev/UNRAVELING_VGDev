@@ -14,12 +14,23 @@ public class MenuButtons : MonoBehaviour
 
   public void PlayLevel1()
   {
-    SceneManager.LoadScene("Class204");
+    CutsceneManager.Play("Intro", "Class204");
   }
 
   public void PlayLevel2()
   {
-    SceneManager.LoadScene("HallwayP1");
+    CutsceneManager.Play("L1_to_L2", "HallwayP1");
+  }
+
+  // no cutscene between L2 and L3 yet, so this just fades into the library
+  public void PlayLevel3()
+  {
+    ScreenFader.FadeToScene("Library");
+  }
+
+  public void PlayCredits()
+  {
+    SceneManager.LoadScene("Credits");
   }
 
   public void ShowPanel(GameObject panel)
@@ -27,6 +38,11 @@ public class MenuButtons : MonoBehaviour
     currentPanel.SetActive(false);
     panel.SetActive(true);
     currentPanel = panel;
+  }
+
+  public void PlayClickSound()
+  {
+    AudioManager.instance.playOneShot("menu_click");
   }
 
   public void Quit()

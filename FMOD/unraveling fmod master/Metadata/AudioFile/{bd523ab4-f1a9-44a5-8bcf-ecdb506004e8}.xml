@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="AudioFile" id="{bd523ab4-f1a9-44a5-8bcf-ecdb506004e8}">
+		<property name="assetPath">
+			<value>sfx_weaver_heartbeat_05.wav</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>48</value>
+		</property>
+		<property name="channelCount">
+			<value>2</value>
+		</property>
+		<property name="length">
+			<value>1.3170416666666667</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{452fed86-8660-49e0-9ce8-fd11bc600b12}</destination>
+		</relationship>
+	</object>
+</objects>

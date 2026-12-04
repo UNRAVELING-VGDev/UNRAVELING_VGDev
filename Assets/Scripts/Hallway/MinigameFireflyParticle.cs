@@ -1,3 +1,4 @@
+using FMOD.Studio;
 using UnityEngine;
 
 public class MinigameFireflyParticle : MonoBehaviour
@@ -32,6 +33,10 @@ public class MinigameFireflyParticle : MonoBehaviour
 
     [SerializeField]
     private float _hitRadius = 0.4f;
+
+    [Tooltip("Paranoia added when it hits the player. The bar holds 100 in level 2, so this is % of health.")]
+    [Min(0f)] [SerializeField]
+    private float _paranoiaPerHit = 8f;
 
     [Header("Glow")]
     [SerializeField]
@@ -95,6 +100,8 @@ public class MinigameFireflyParticle : MonoBehaviour
     private float _blinkPeriod;
     private float _blinkPhase;
 
+    private EventInstance _buzz;
+
     public bool IsIdle => _state == FireflyState.Drift;
 
     public void init(BoxCollider bounds, Transform target, float avoidRadius, float padding)
@@ -113,6 +120,14 @@ public class MinigameFireflyParticle : MonoBehaviour
         _driftPos = RandomPoint();
         transform.position = _driftPos;
         PickTarget();
+
+        _buzz = AudioManager.instance.startAttached("firefly_buzz", gameObject);
+    }
+
+    private void OnDisable()
+    {
+        _buzz.stop(STOP_MODE.ALLOWFADEOUT);
+        _buzz.release();
     }
 
     private void Awake()
@@ -209,6 +224,8 @@ public class MinigameFireflyParticle : MonoBehaviour
         if ((_playerTarget.position - transform.position).sqrMagnitude <= _hitRadius * _hitRadius)
         {
         Debug.Log($"{name} hit the player");
+        ParanoiaMeter paranoia = FindFirstObjectByType<ParanoiaMeter>();
+        if (paranoia != null) paranoia.Hurt(_paranoiaPerHit);
         Respawn();
         return;
         }

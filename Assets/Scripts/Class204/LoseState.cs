@@ -5,6 +5,13 @@ using System.Collections;
 public class LoseState : MonoBehaviour
 {
     public static event Action onGameOver;
+
+    // sends out the game over event. the game over menu and AudioManager listen to this.
+    // Other levels' lose conditions (e.g. BossFightLoseState) call it too.
+    public static void RaiseGameOver()
+    {
+        onGameOver?.Invoke();
+    }
     public bool IsOver;
     public float resetSpeed = 2f;
     public ParanoiaMeter paranoia;
@@ -84,10 +91,7 @@ public class LoseState : MonoBehaviour
         IsOver = true;
         Debug.Log("GAME OVER: "+why);
 
-        //sends out the event. the game over menu listens to this.
-        if (onGameOver != null) {
-            onGameOver();
-        }
+        RaiseGameOver();
 
         //locks movement completely
         if (look != null) {

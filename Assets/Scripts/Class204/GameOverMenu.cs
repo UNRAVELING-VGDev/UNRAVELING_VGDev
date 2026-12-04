@@ -6,7 +6,6 @@ public class GameOverMenu : MonoBehaviour
 {
     [SerializeField] private GameObject menuPanel;        // the panel with the buttons
     [SerializeField] private float showDelay = 1.5f;      // wait for the camera to turn back first
-    [SerializeField] private string mainMenuScene = "";   // leave empty to quit the game instead
 
     void Awake()
     {
@@ -39,34 +38,23 @@ public class GameOverMenu : MonoBehaviour
     }
     public void MainMenu()
     {
-        Time.timeScale = 1f;                      
+        AudioManager.instance.playOneShot("menu_click");
+        Time.timeScale = 1f;
         ParanoiaVFXFeature.SetTension(0f);    
-        Cursor.lockState = CursorLockMode.None; 
+        Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
+        MinigameManager.ResetProgress();
         SceneManager.LoadScene("MainMenu");
     }
 
     // hook this to the Restart button
     public void Restart()
     {
+        AudioManager.instance.playOneShot("menu_click");
         Time.timeScale = 1f;
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 
     // hook this to the Exit button
-    public void Exit()
-    {
-        Time.timeScale = 1f;
-
-        if (!string.IsNullOrEmpty(mainMenuScene)) {
-            SceneManager.LoadScene(mainMenuScene);
-            return;
-        }
-
-#if UNITY_EDITOR
-        UnityEditor.EditorApplication.isPlaying = false;   // stops Play mode in the editor
-#else
-        Application.Quit();                                // closes the built game
-#endif
-    }
+    public void Exit() => MainMenu();
 }

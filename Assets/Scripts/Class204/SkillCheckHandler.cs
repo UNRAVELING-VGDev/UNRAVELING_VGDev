@@ -115,6 +115,12 @@ public class SkillCheckHandler : MonoBehaviour
         Invoke(nameof(StartSkillCheck), startDelay);
     }
 
+    private void Awake()
+    {
+        // hide the skill-check visuals right away; they only appear when the teacher walks up
+        SetVisualsVisible(false);
+    }
+
     private void Start()
     {
         SkillCheckRunning = false;   // static values can survive a scene reload, so reset it
@@ -123,24 +129,24 @@ public class SkillCheckHandler : MonoBehaviour
         if (lean == null) lean = FindFirstObjectByType<LeanController>();
 
         rt = GetComponent<RectTransform>();
-        mat = zoneRT.GetComponent<RawImage>().material;
 
+        // center animation is optional; the rest is required
         if (rt == null || backgroundRT == null || zoneRT == null || spinnerRT == null) {
+            Debug.LogError("SkillCheckHandler: Background, Zone or Spinner is not assigned.", this);
             return;
         }
+
+        mat = zoneRT.GetComponent<RawImage>().material;
 
         rt.anchoredPosition = canvasPosition;
         backgroundRT.anchoredPosition = Vector2.zero;
         zoneRT.anchoredPosition = new Vector2(0, 1.5f);
-        if (centerAnimRT != null) centerAnimRT.anchoredPosition = new Vector2(0, -8f);   // optional: only if the center animation is set up in this scene
+        if (centerAnimRT != null) centerAnimRT.anchoredPosition = new Vector2(0, -8f);
 
         int textureID = Shader.PropertyToID("_imageTexture");
         mat.SetTexture(textureID, zoneRT.GetComponent<RawImage>().texture);
 
-        rng = new Unity.Mathematics.Random((uint)System.DateTime.Now.Ticks);
-
-        // hide the skill-check visuals until the teacher arrives
-        SetVisualsVisible(false);
+        rng = new Unity.Mathematics.Random((uint)System.DateTime.Now.Ticks | 1u);   // seed must not be 0
     }
 
     // called (after the delay) when the teacher has walked up to the player

@@ -1,0 +1,165 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &5728617908785077519
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6058459725655230881}
+  - component: {fileID: 3991148071352381632}
+  m_Layer: 0
+  m_Name: AudioManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6058459725655230881
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5728617908785077519}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.58373, y: -0, z: 2.10348}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3991148071352381632
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5728617908785077519}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ddaba239267ff4d4088b2e5f4cf265c4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AudioManager
+  clayDodgeSFX:
+    Guid:
+      Data1: -910588471
+      Data2: 1112779297
+      Data3: -940275544
+      Data4: 764610866
+    Path: event:/SFX/Clay Dodge
+  clayHurtSFX:
+    Guid:
+      Data1: 1590404828
+      Data2: 1080548590
+      Data3: -1641608518
+      Data4: 963389383
+    Path: event:/SFX/Clay Hurt
+  clayHeartbeatSFX:
+    Guid:
+      Data1: 658839288
+      Data2: 1082454081
+      Data3: 1674959788
+      Data4: 1889994299
+    Path: event:/SFX/Level 01/Heartbeat
+  menuMusic:
+    Guid:
+      Data1: -1960002322
+      Data2: 1182017938
+      Data3: -619477569
+      Data4: 1545196550
+    Path: event:/Music/Main Menu
+  menuClickSFX:
+    Guid:
+      Data1: -1100296446
+      Data2: 1303391463
+      Data3: 1452997280
+      Data4: 1254062458
+    Path: event:/SFX/Menu SFX
+  pauseSnapshot:
+    Guid:
+      Data1: 219188558
+      Data2: 1163328457
+      Data3: -1533723494
+      Data4: -704499268
+    Path: snapshot:/Pause
+  level01Music:
+    Guid:
+      Data1: 925987311
+      Data2: 1330459105
+      Data3: -40372033
+      Data4: -495806771
+    Path: event:/Music/Level 01/Suspicion
+  diverSFX:
+    Guid:
+      Data1: 211218919
+      Data2: 1298385444
+      Data3: 1223041421
+      Data4: -24398969
+    Path: event:/SFX/Level 01/Diver
+  weaverSFX:
+    Guid:
+      Data1: -1512998101
+      Data2: 1274435213
+      Data3: 1332151740
+      Data4: -1893732907
+    Path: event:/SFX/Level 01/Weaver
+  teacherStaredownSFX:
+    Guid:
+      Data1: -1086117447
+      Data2: 1166772724
+      Data3: -757905530
+      Data4: -292243877
+    Path: event:/SFX/Level 01/Teacher Stare Loop
+  teacherChalkWriteSFX:
+    Guid:
+      Data1: 557369958
+      Data2: 1219928696
+      Data3: 1461707196
+      Data4: -703887898
+    Path: event:/SFX/Level 01/Chalk Writing
+  level02Music:
+    Guid:
+      Data1: -369017538
+      Data2: 1137422088
+      Data3: 139117474
+      Data4: -1302797736
+    Path: event:/Music/Level 02/Music part 1
+  level02BossMusic:
+    Guid:
+      Data1: -1198790519
+      Data2: 1104461682
+      Data3: 931667359
+      Data4: 197469349
+    Path: event:/Music/Level 02/Music part 2
+  hallMonitorDash:
+    Guid:
+      Data1: 203672171
+      Data2: 1178814763
+      Data3: -6989909
+      Data4: 1958088749
+    Path: event:/SFX/Level 02/hallmonitor rush
+  fireflyBuzz:
+    Guid:
+      Data1: -1497452584
+      Data2: 1117671414
+      Data3: -27421554
+      Data4: -1826177335
+    Path: event:/SFX/Level 02/firefly
+  level03Music:
+    Guid:
+      Data1: 1477429012
+      Data2: 1089634017
+      Data3: -1750140009
+      Data4: 1048975115
+    Path: event:/Music/Level 03/Music
+  creditMusic:
+    Guid:
+      Data1: 1364396286
+      Data2: 1211173229
+      Data3: -1747492222
+      Data4: 2020679492
+    Path: event:/Music/Credits

@@ -1,3 +1,4 @@
+using FMOD.Studio;
 using UnityEngine;
 using UnityEngine.Pool;
 
@@ -50,6 +51,10 @@ public class FireflyParticle : MonoBehaviour
   [SerializeField]
   private float _hitRadius = 0.4f;
 
+  [Tooltip("Paranoia added when it hits the player. The bar holds 100 in level 2, so this is % of health.")]
+  [Min(0f)] [SerializeField]
+  private float _paranoiaPerHit = 8f;
+
   [Header("Glow")]
   [SerializeField]
   private Renderer _glowRenderer;
@@ -97,6 +102,7 @@ public class FireflyParticle : MonoBehaviour
 
   private IObjectPool<FireflyParticle> _pool;
   private bool _released;
+  private EventInstance _buzz;
 
   private Transform _playerTarget;
   private Transform _hallway;
@@ -141,6 +147,14 @@ public class FireflyParticle : MonoBehaviour
     _blinkPeriod = Random.Range(_minBlinkPeriod, _maxBlinkPeriod);
     _blinkPhase = Random.value;
     SetGlow(_minGlow);
+
+    _buzz = AudioManager.instance.startAttached("firefly_buzz", gameObject);
+  }
+
+  private void OnDisable()
+  {
+    _buzz.stop(STOP_MODE.ALLOWFADEOUT);
+    _buzz.release();
   }
 
   private void Awake()
@@ -339,6 +353,8 @@ public class FireflyParticle : MonoBehaviour
     if ((_playerTarget.position - transform.position).sqrMagnitude <= _hitRadius * _hitRadius)
     {
       Debug.Log($"{name} hit the player");
+      ParanoiaMeter paranoia = FindFirstObjectByType<ParanoiaMeter>();
+      if (paranoia != null) paranoia.Hurt(_paranoiaPerHit);
       Despawn();
       return;
     }

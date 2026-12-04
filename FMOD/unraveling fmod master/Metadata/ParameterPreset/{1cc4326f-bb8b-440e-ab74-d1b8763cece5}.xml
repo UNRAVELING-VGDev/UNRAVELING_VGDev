@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="ParameterPreset" id="{1cc4326f-bb8b-440e-ab74-d1b8763cece5}">
+		<property name="name">
+			<value>Heartbeat Intensity</value>
+		</property>
+		<relationship name="folder">
+			<destination>{8ed6ad23-0d0f-4c17-add2-51b9f41f25ac}</destination>
+		</relationship>
+		<relationship name="parameter">
+			<destination>{ed7e21e3-03f6-428f-8bd6-1a6d1d99476c}</destination>
+		</relationship>
+	</object>
+	<object class="GameParameter" id="{ed7e21e3-03f6-428f-8bd6-1a6d1d99476c}">
+		<property name="isGlobal">
+			<value>true</value>
+		</property>
+		<property name="initialValue">
+			<value>0</value>
+		</property>
+		<property name="isExposedRecursively">
+			<value>false</value>
+		</property>
+	</object>
+</objects>

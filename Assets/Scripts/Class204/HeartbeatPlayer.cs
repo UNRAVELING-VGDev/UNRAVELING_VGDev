@@ -10,8 +10,8 @@ public class HeartbeatPlayer : MonoBehaviour
     [SerializeField]
     private AudioSource source;
     private ParanoiaMeter pm;
+    private bool isPlaying;
     private static HeartbeatPlayer _instance;
-    private FMOD.Studio.EventInstance heartbeatSound;
 
     //call HeartbeatPlayer.Instance()._somefunction_ to use any of its functions
     public static HeartbeatPlayer Instance()
@@ -28,38 +28,49 @@ public class HeartbeatPlayer : MonoBehaviour
         else if (_instance != this)
         {
             Destroy(this);
+            return;
         }
         pm = FindFirstObjectByType<ParanoiaMeter>();
         if (pm == null)
         {
             Debug.LogWarning("Paranoia Meter not found in scene, destroying heartbeat player");
             Destroy(this);
+            return;
         }
         if (maxHeartrateMultiplier < 1.0f)
         {
             maxHeartrateMultiplier = 1.0f;
         }
-        FMOD.Studio.EventInstance heartbeatSound;
-        heartbeatSound = FMODUnity.RuntimeManager.CreateInstance("event:/path");
-
-        //comment this out if you want some other way to start heartbeat playing
-        PlayHeartbeat();
     }
 
     void Update()
     {
+        if (pm == null || AudioManager.instance == null) return;
+
+        if (pm.paranoiaLevel > 0f && !isPlaying) PlayHeartbeat();
+        else if (pm.paranoiaLevel <= 0f && isPlaying) StopHeartbeat();
+
+        AudioManager.instance.setGlobalParameter("Heartbeat Intensity", pm.Normalized);
+
         //pitch is playback speed, 1.0 is baseline speed
-        heartbeatSound.setPitch((pm.Normalized * (maxHeartrateMultiplier - 1.0f)) + 1.0f);
+        AudioManager.instance.setHeartbeatPitch((pm.Normalized * (maxHeartrateMultiplier - 1.0f)) + 1.0f);
     }
 
     public void PlayHeartbeat()
     {
-        heartbeatSound.start();
-        
+        AudioManager.instance.startEvent("heartbeat");
+        isPlaying = true;
     }
 
     public void StopHeartbeat()
     {
-        heartbeatSound.release();
+        AudioManager.instance.stopEvent("heartbeat");
+        isPlaying = false;
+    }
+
+    private void OnDisable()
+    {
+        if (_instance == this)
+            StopHeartbeat();
     }
 }
