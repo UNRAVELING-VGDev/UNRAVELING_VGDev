@@ -11,8 +11,11 @@ public class LightBeamAdjustment : MonoBehaviour
     public Material beamMaterial;
     public Transform lightSource;
     [Tooltip("Width of the beam, both how it looks and how wide an area it hits.")]
-    [Min(0.001f)] public float beamThickness = 0.5f;
+    [Min(0.001f)] public float beamThickness = 0.4f;
+    [Tooltip("How far the beam can hit, including its bounce.")]
     [Min(0.01f)] public float maxDistance = 30f;
+    [Tooltip("How far the beam is drawn, including its bounce. Hits still reach Max Distance.")]
+    [Min(0.01f)] public float visibleDistance = 30f;
     public CentipedeBoss centipede;
     [Min(0f)] public float beamDamage = 1f;
     [Min(0.01f)] public float damageInterval = 0.1f;
@@ -97,6 +100,7 @@ public class LightBeamAdjustment : MonoBehaviour
         _smallHits.Clear();
         _bossHit = false;
         float remaining = Mathf.Max(0f, maxDistance);
+        float visibleRemaining = Mathf.Max(0f, visibleDistance);
         int count = 0;
         int reflections = Mathf.Clamp(maxReflections, 0, 1);
         for (int bounce = 0; bounce <= reflections && remaining > 0.001f; bounce++)
@@ -106,7 +110,10 @@ public class LightBeamAdjustment : MonoBehaviour
             if (length <= 0.001f)
                 break;
 
-            DrawBeam(count++, origin, direction, length);
+            float visibleLength = Mathf.Min(length, visibleRemaining);
+            if (visibleLength > 0.001f)
+                DrawBeam(count++, origin, direction, visibleLength);
+            visibleRemaining -= visibleLength;
             RecordTargets(origin, direction, length);
             remaining -= length;
             if (!hitSomething)
